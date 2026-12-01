@@ -2,7 +2,8 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1220">
 <title>آرشیو جلسات — زبان انگلیسی پیش‌دانشگاهی</title>
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
@@ -12,45 +13,54 @@
     --text:#e8e8f0; --muted:#9aa0b4;
     --border:rgba(255,255,255,.07);
     --success:#4ade80; --warning:#ffc107;
+    --safe-b:env(safe-area-inset-bottom,0px);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{overflow-x:hidden}
   body{
     font-family:Vazirmatn,sans-serif;
     background:radial-gradient(1200px 600px at 20% -10%,#241d5c 0,transparent 60%),
                radial-gradient(1000px 500px at 100% 0,#1b3a5c 0,transparent 50%),var(--bg);
     color:var(--text);min-height:100vh;
+    padding-bottom:var(--safe-b);
   }
 
   /* ===== Header ===== */
   .top-header{
-    padding:24px 20px 16px;text-align:center;
+    padding:16px 14px 12px;text-align:center;
     border-bottom:1px solid var(--border);
-    background:rgba(15,18,32,.6);backdrop-filter:blur(10px);
+    background:rgba(15,18,32,.75);backdrop-filter:blur(10px);
     position:sticky;top:0;z-index:50;
   }
-  .top-header h1{font-size:1.4rem;font-weight:700}
+  .top-header h1{font-size:1.15rem;font-weight:700;line-height:1.4}
   .top-header h1 span{background:linear-gradient(90deg,var(--primary),var(--primary2));
     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .top-header p{color:var(--muted);margin-top:4px;font-size:.85rem}
+  .top-header p{color:var(--muted);margin-top:3px;font-size:.75rem}
 
   /* ===== Layout ===== */
   .layout{
-    max-width:1400px;margin:0 auto;padding:20px 16px;
-    display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;
+    max-width:1400px;margin:0 auto;padding:14px 10px;
+    display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start;
   }
   @media(max-width:980px){
-    .layout{grid-template-columns:1fr}
-    .sidebar{order:2}
+    .layout{grid-template-columns:1fr;gap:12px}
+    .sidebar{order:2;position:static;max-height:none}
   }
 
   /* ===== Player ===== */
   .player-card{
-    background:var(--card);border:1px solid var(--border);border-radius:20px;
-    overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.7),
-    0 0 0 1px rgba(108,92,231,.08);
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.7);
   }
-  .video-wrap{position:relative;background:#000;aspect-ratio:16/9}
-  video{width:100%;height:100%;display:block;object-fit:contain;cursor:pointer}
+  .video-wrap{position:relative;background:#000;aspect-ratio:16/9;width:100%}
+  video{
+    width:100%;height:100%;display:block;object-fit:contain;
+    background:#000;
+    -webkit-user-select:none;user-select:none;
+  }
+  /* iOS: دکمه native رو مخفی نکن که کاربر بتونه play کنه */
+  video::-webkit-media-controls-start-playback-button{display:none!important}
+  video::-webkit-media-controls{display:none!important}
 
   .overlay{
     position:absolute;inset:0;display:none;align-items:center;justify-content:center;
@@ -59,151 +69,150 @@
   }
   .overlay.show{display:flex}
   .overlay .big-play{
-    width:88px;height:88px;border-radius:50%;
+    width:80px;height:80px;border-radius:50%;
     background:linear-gradient(135deg,var(--primary),var(--primary2));
     display:flex;align-items:center;justify-content:center;
     box-shadow:0 10px 30px rgba(108,92,231,.5);transition:transform .2s;
   }
-  .overlay:hover .big-play{transform:scale(1.08)}
-  .overlay svg{width:36px;height:36px;fill:#fff;margin-right:-4px}
+  .overlay:active .big-play{transform:scale(.95)}
+  .overlay svg{width:32px;height:32px;fill:#fff;margin-right:-4px}
 
   .speed-indicator{
-    position:absolute;top:14px;left:14px;z-index:6;
-    background:rgba(108,92,231,.9);color:#fff;padding:6px 14px;border-radius:99px;
-    font-size:.8rem;font-weight:600;opacity:0;transition:opacity .25s;
+    position:absolute;top:10px;left:10px;z-index:6;
+    background:rgba(108,92,231,.9);color:#fff;padding:5px 12px;border-radius:99px;
+    font-size:.72rem;font-weight:600;opacity:0;transition:opacity .25s;
     pointer-events:none;backdrop-filter:blur(4px);
   }
   .speed-indicator.show{opacity:1}
 
   .badge{
-    position:absolute;top:14px;right:14px;z-index:6;
-    background:rgba(255,193,7,.15);color:var(--warning);padding:6px 14px;
-    border-radius:99px;font-size:.75rem;font-weight:600;
+    position:absolute;top:10px;right:10px;z-index:6;
+    background:rgba(255,193,7,.15);color:var(--warning);padding:5px 12px;
+    border-radius:99px;font-size:.7rem;font-weight:600;
     border:1px solid rgba(255,193,7,.3);opacity:0;transition:opacity .25s;
-    display:flex;align-items:center;gap:6px;
+    display:flex;align-items:center;gap:5px;
   }
   .badge.show{opacity:1}
-  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--warning);
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--warning);
     animation:pulse 1.2s infinite}
   @keyframes pulse{50%{opacity:.3}}
 
   /* ===== Controls ===== */
   .controls{
-    display:flex;flex-wrap:wrap;align-items:center;gap:12px;
-    padding:14px 18px;background:linear-gradient(180deg,var(--card2),var(--card3));
+    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+    padding:10px 12px;background:linear-gradient(180deg,var(--card2),var(--card3));
     border-top:1px solid var(--border);
   }
   .btn{
-    border:none;cursor:pointer;border-radius:12px;color:#fff;
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    transition:all .18s;font-family:inherit;flex:0 0 auto;
+    border:none;cursor:pointer;border-radius:10px;color:#fff;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:all .15s;font-family:inherit;flex:0 0 auto;
+    -webkit-tap-highlight-color:transparent;
   }
   .btn:active{transform:scale(.94)}
-  .btn-icon{width:42px;height:42px;background:rgba(255,255,255,.06)}
+  .btn-icon{width:40px;height:40px;background:rgba(255,255,255,.06)}
   .btn-icon:hover{background:rgba(255,255,255,.14)}
-  .btn-icon svg{width:20px;height:20px;fill:#fff}
+  .btn-icon svg{width:18px;height:18px;fill:#fff}
   .btn-primary{
-    padding:0 22px;height:44px;font-size:.9rem;font-weight:600;
+    padding:0 18px;height:42px;font-size:.85rem;font-weight:600;
     background:linear-gradient(135deg,var(--primary),var(--primary2));
     box-shadow:0 6px 18px rgba(108,92,231,.35);
   }
-  .btn-primary:hover{filter:brightness(1.1)}
-  .btn-primary svg{width:18px;height:18px;fill:#fff}
+  .btn-primary svg{width:16px;height:16px;fill:#fff}
 
   .progress{
-    flex:1 1 200px;height:6px;background:rgba(255,255,255,.1);border-radius:99px;
-    cursor:pointer;position:relative;overflow:hidden;min-width:120px;transition:height .15s;
+    flex:1 1 120px;height:6px;background:rgba(255,255,255,.1);border-radius:99px;
+    cursor:pointer;position:relative;overflow:hidden;min-width:80px;
   }
-  .progress:hover{height:8px;margin-top:-1px;margin-bottom:-1px}
   .progress .buffer{position:absolute;inset:0;background:rgba(255,255,255,.08);width:0%}
   .progress .fill{position:absolute;inset:0;width:0%;
     background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:99px}
 
-  .time{font-size:.8rem;color:var(--muted);min-width:96px;text-align:center;direction:ltr}
+  .time{font-size:.72rem;color:var(--muted);min-width:82px;text-align:center;direction:ltr}
 
   .settings{
-    display:flex;flex-wrap:wrap;align-items:center;gap:14px;
-    padding:12px 18px;background:var(--card3);
-    border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+    padding:10px 12px;background:var(--card3);
+    border-top:1px solid var(--border);font-size:.75rem;color:var(--muted);
   }
-  .settings label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .settings label{display:flex;align-items:center;gap:6px;white-space:nowrap}
   .settings input[type=number]{
-    width:58px;height:32px;border-radius:8px;border:1px solid var(--border);
-    background:rgba(255,255,255,.05);color:var(--text);padding:0 8px;
-    font-family:inherit;text-align:center;font-size:.85rem;direction:ltr;
+    width:52px;height:30px;border-radius:8px;border:1px solid var(--border);
+    background:rgba(255,255,255,.05);color:var(--text);padding:0 6px;
+    font-family:inherit;text-align:center;font-size:.8rem;direction:ltr;
   }
-  .settings input[type=number]:focus{outline:none;border-color:var(--primary2)}
   .settings input[type=range]{
-    -webkit-appearance:none;appearance:none;width:90px;height:4px;border-radius:99px;
+    -webkit-appearance:none;appearance:none;width:80px;height:4px;border-radius:99px;
     background:rgba(255,255,255,.15);outline:none;cursor:pointer;
   }
   .settings input[type=range]::-webkit-slider-thumb{
-    -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+    -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
     background:var(--primary2);cursor:pointer;box-shadow:0 0 6px rgba(162,155,254,.6);
   }
   .settings input[type=range]::-moz-range-thumb{
-    width:14px;height:14px;border:none;border-radius:50%;
+    width:16px;height:16px;border:none;border-radius:50%;
     background:var(--primary2);cursor:pointer;
   }
-  .speed-btns{display:flex;gap:4px}
+  .speed-btns{display:flex;gap:3px;flex-wrap:wrap}
   .speed-btns button{
     border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);
-    padding:5px 9px;border-radius:8px;font-family:inherit;font-size:.75rem;
+    padding:5px 8px;border-radius:7px;font-family:inherit;font-size:.72rem;
     cursor:pointer;transition:all .15s;
   }
-  .speed-btns button:hover{background:rgba(255,255,255,.12)}
   .speed-btns button.active{
     background:linear-gradient(135deg,var(--primary),var(--primary2));
     border-color:transparent;color:#fff;font-weight:600;
   }
   .save-status{
-    font-size:.75rem;color:var(--success);opacity:0;transition:opacity .3s;
+    font-size:.7rem;color:var(--success);opacity:0;transition:opacity .3s;
     display:flex;align-items:center;gap:4px;
   }
   .save-status.show{opacity:1}
 
   /* ===== اطلاعات جلسه ===== */
   .lesson-info{
-    padding:16px 20px;background:var(--card2);
+    padding:12px 14px;background:var(--card2);
     border-top:1px solid var(--border);
-    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    flex-wrap:wrap;
   }
-  .lesson-info .title{font-size:1rem;font-weight:700}
+  .lesson-info .title{font-size:.9rem;font-weight:700;min-width:0;flex:1}
   .lesson-info .title span{color:var(--primary2)}
-  .lesson-info .nav-btns{display:flex;gap:8px}
+  .lesson-info .nav-btns{display:flex;gap:6px}
   .lesson-info .nav-btns button{
     background:rgba(255,255,255,.06);border:1px solid var(--border);
-    color:var(--text);padding:8px 14px;border-radius:10px;
-    font-family:inherit;font-size:.8rem;cursor:pointer;
-    display:flex;align-items:center;gap:6px;transition:all .15s;
+    color:var(--text);padding:7px 12px;border-radius:9px;
+    font-family:inherit;font-size:.75rem;cursor:pointer;
+    display:flex;align-items:center;gap:4px;transition:all .15s;
   }
   .lesson-info .nav-btns button:hover{background:rgba(255,255,255,.14)}
   .lesson-info .nav-btns button:disabled{opacity:.35;cursor:not-allowed}
 
-  /* ===== Sidebar (لیست جلسات) ===== */
+  /* ===== Sidebar ===== */
   .sidebar{
-    background:var(--card);border:1px solid var(--border);border-radius:20px;
-    padding:16px;position:sticky;top:110px;max-height:calc(100vh - 130px);
+    background:var(--card);border:1px solid var(--border);border-radius:16px;
+    padding:14px;position:sticky;top:96px;max-height:calc(100vh - 120px);
     display:flex;flex-direction:column;
   }
   .sidebar h2{
-    font-size:.95rem;font-weight:700;margin-bottom:12px;
+    font-size:.9rem;font-weight:700;margin-bottom:10px;
     display:flex;align-items:center;justify-content:space-between;
   }
   .sidebar h2 .count{
     background:rgba(108,92,231,.2);color:var(--primary2);
-    font-size:.72rem;padding:2px 10px;border-radius:99px;font-weight:600;
+    font-size:.7rem;padding:2px 10px;border-radius:99px;font-weight:600;
   }
   .lesson-list{
     overflow-y:auto;flex:1;margin:0 -6px;padding:0 6px;
-    display:flex;flex-direction:column;gap:6px;
+    display:flex;flex-direction:column;gap:5px;
+    -webkit-overflow-scrolling:touch;
   }
   .lesson-list::-webkit-scrollbar{width:6px}
   .lesson-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:99px}
 
   .lesson-item{
-    display:flex;align-items:center;gap:10px;padding:10px 12px;
-    border-radius:12px;cursor:pointer;transition:all .15s;
+    display:flex;align-items:center;gap:10px;padding:9px 10px;
+    border-radius:10px;cursor:pointer;transition:all .15s;
     border:1px solid transparent;position:relative;
   }
   .lesson-item:hover{background:rgba(255,255,255,.05)}
@@ -212,23 +221,22 @@
     border-color:rgba(162,155,254,.4);
   }
   .lesson-item .num{
-    flex:0 0 32px;height:32px;border-radius:9px;
+    flex:0 0 30px;height:30px;border-radius:8px;
     background:rgba(255,255,255,.06);
     display:flex;align-items:center;justify-content:center;
-    font-size:.8rem;font-weight:700;color:var(--muted);
-    transition:all .15s;
+    font-size:.78rem;font-weight:700;color:var(--muted);
   }
   .lesson-item.active .num{
     background:linear-gradient(135deg,var(--primary),var(--primary2));
     color:#fff;
   }
   .lesson-item .info{flex:1;min-width:0}
-  .lesson-item .info .name{font-size:.85rem;font-weight:600;color:var(--text)}
+  .lesson-item .info .name{font-size:.82rem;font-weight:600;color:var(--text)}
   .lesson-item .info .status{
-    font-size:.7rem;color:var(--muted);display:flex;align-items:center;gap:4px;margin-top:2px;
+    font-size:.68rem;color:var(--muted);display:flex;align-items:center;gap:4px;margin-top:2px;
   }
   .lesson-item .progress-mini{
-    position:absolute;bottom:6px;left:12px;right:12px;height:2px;
+    position:absolute;bottom:5px;left:10px;right:10px;height:2px;
     background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;
   }
   .lesson-item .progress-mini .pfill{
@@ -236,32 +244,55 @@
     border-radius:99px;
   }
   .lesson-item .check{
-    flex:0 0 auto;color:var(--success);font-size:.9rem;display:none;
+    flex:0 0 auto;color:var(--success);font-size:.85rem;display:none;
   }
   .lesson-item.watched .check{display:block}
 
   /* ===== Shortcuts ===== */
   .shortcuts{
-    margin-top:20px;padding:16px 20px;
+    margin-top:14px;padding:12px 14px;
     background:rgba(255,255,255,.03);border:1px solid var(--border);
-    border-radius:14px;font-size:.8rem;color:var(--muted);line-height:2;
+    border-radius:12px;font-size:.75rem;color:var(--muted);line-height:2;
   }
-  .shortcuts h3{font-size:.9rem;color:var(--text);margin-bottom:8px;font-weight:600}
+  .shortcuts h3{font-size:.82rem;color:var(--text);margin-bottom:6px;font-weight:600}
   .shortcuts kbd{
     display:inline-block;background:rgba(255,255,255,.1);color:var(--text);
-    padding:2px 8px;border-radius:6px;font-family:monospace;font-size:.75rem;
+    padding:2px 7px;border-radius:5px;font-family:monospace;font-size:.7rem;
     border:1px solid var(--border);margin:0 2px;
   }
+  /* در موبایل میان‌برها رو مخفی کن */
+  @media(hover:none) and (pointer:coarse){
+    .shortcuts{display:none}
+  }
 
+  /* ===== Responsive ===== */
   @media(max-width:600px){
-    .controls{gap:8px;padding:10px}
-    .btn-primary{padding:0 14px;font-size:.8rem;height:40px}
-    .btn-icon{width:38px;height:38px}
-    .time{min-width:78px;font-size:.72rem}
-    .settings{font-size:.75rem;gap:10px}
-    .progress{flex-basis:100%;order:10}
-    .lesson-info{flex-direction:column;align-items:flex-start}
-    .sidebar{position:static;max-height:400px}
+    .top-header h1{font-size:1rem}
+    .top-header p{font-size:.7rem}
+    .layout{padding:10px 6px}
+    .controls{gap:6px;padding:8px 10px}
+    .btn-icon{width:36px;height:36px}
+    .btn-icon svg{width:16px;height:16px}
+    .btn-primary{padding:0 12px;height:38px;font-size:.78rem}
+    .btn-primary svg{width:14px;height:14px}
+    .time{min-width:70px;font-size:.68rem}
+    .progress{flex-basis:100%;order:20;margin-top:4px}
+    .settings{gap:8px;padding:8px 10px;font-size:.72rem}
+    .settings input[type=range]{width:60px}
+    .speed-btns button{padding:4px 7px;font-size:.68rem}
+    .lesson-info{padding:10px 12px}
+    .lesson-info .title{font-size:.82rem;width:100%}
+    .lesson-info .nav-btns{width:100%;justify-content:space-between}
+    .lesson-info .nav-btns button{flex:1;justify-content:center}
+    .video-wrap{aspect-ratio:16/9}
+    .overlay .big-play{width:70px;height:70px}
+    .overlay svg{width:28px;height:28px}
+  }
+
+  @media(max-width:380px){
+    .btn-icon{width:34px;height:34px}
+    .btn-primary{padding:0 10px;height:36px;font-size:.74rem}
+    .speed-btns button{padding:3px 6px;font-size:.65rem}
   }
 </style>
 </head>
@@ -269,16 +300,19 @@
 
 <header class="top-header">
   <h1>آرشیو جلسات <span>زبان انگلیسی پیش‌دانشگاهی</span></h1>
-  <p>۱۲ جلسه — با امکان استپ، تغییر سرعت و ذخیره محل توقف</p>
+  <p>۱۲ جلسه — استپ، تغییر سرعت، ذخیره محل توقف</p>
 </header>
 
 <div class="layout">
-
-  <!-- ستون اصلی: پلیر -->
   <main>
     <div class="player-card">
       <div class="video-wrap">
-        <video id="video" preload="metadata" playsinline></video>
+        <video id="video"
+               preload="metadata"
+               playsinline
+               webkit-playsinline
+               x5-playsinline
+               crossorigin="anonymous"></video>
 
         <div class="speed-indicator" id="speedIndicator">1x</div>
         <div class="badge" id="badge"><span class="dot"></span> متوقف شده</div>
@@ -289,33 +323,33 @@
       </div>
 
       <div class="controls">
-        <button class="btn btn-icon" id="rw" title="عقب (←)">
+        <button class="btn btn-icon" id="rw" title="عقب">
           <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
         </button>
         <button class="btn btn-primary" id="toggle">
-          <svg id="iPlay" viewBox="0 0 24 24" style="display:none"><path d="M8 5v14l11-7z"/></svg>
-          <svg id="iPause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+          <svg id="iPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="iPause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
           <span id="label">پخش</span>
         </button>
-        <button class="btn btn-icon" id="fw" title="جلو (→)">
+        <button class="btn btn-icon" id="fw" title="جلو">
           <svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/></svg>
+        </button>
+        <div class="time" id="time">00:00 / 00:00</div>
+        <button class="btn btn-icon" id="mute" title="بی‌صدا">
+          <svg id="iVol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+          <svg id="iMute" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
+        <button class="btn btn-icon" id="fs" title="تمام‌صفحه">
+          <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
         </button>
         <div class="progress" id="progress">
           <div class="buffer" id="buffer"></div>
           <div class="fill" id="fill"></div>
         </div>
-        <div class="time" id="time">00:00 / 00:00</div>
-        <button class="btn btn-icon" id="mute" title="بی‌صدا (M)">
-          <svg id="iVol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-          <svg id="iMute" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
-        </button>
-        <button class="btn btn-icon" id="fs" title="تمام‌صفحه (F)">
-          <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-        </button>
       </div>
 
       <div class="settings">
-        <label>پرش: <input type="number" id="seekStep" value="10" min="1" max="120"> ثانیه</label>
+        <label>پرش: <input type="number" id="seekStep" value="10" min="1" max="120" inputmode="numeric"> ثانیه</label>
         <label><span id="volIcon">🔊</span>
           <input type="range" id="volume" min="0" max="100" value="100">
         </label>
@@ -350,7 +384,6 @@
     </div>
   </main>
 
-  <!-- ستون کنار: لیست جلسات -->
   <aside class="sidebar">
     <h2>لیست جلسات <span class="count" id="lessonCount">۱۲</span></h2>
     <div class="lesson-list" id="lessonList"></div>
@@ -358,9 +391,7 @@
 </div>
 
 <script>
-/* ============================================================
-   📌 لیست جلسات — لینک‌ها را اینجا ویرایش کن
-   ============================================================ */
+/* 📌 لیست جلسات — لینک‌های واقعی رو اینجا بذار */
 const LESSONS = [
   { id: 1,  name: 'جلسه اول',     url: 'https://dl.iauec.ac.ir/l_english/pish1.mp4' },
   { id: 2,  name: 'جلسه دوم',     url: 'https://dl.iauec.ac.ir/l_english/pish2.mp4' },
@@ -376,108 +407,76 @@ const LESSONS = [
   { id: 12, name: 'جلسه دوازدهم', url: 'https://dl.iauec.ac.ir/l_english/Pish12A.mp4' },
 ];
 
-/* ============================================================
-   عناصر
-   ============================================================ */
-const video      = document.getElementById('video');
-const overlay    = document.getElementById('overlay');
-const badge      = document.getElementById('badge');
-const toggleBtn  = document.getElementById('toggle');
-const iPlay      = document.getElementById('iPlay');
-const iPause     = document.getElementById('iPause');
-const label      = document.getElementById('label');
-const fill       = document.getElementById('fill');
-const buffer     = document.getElementById('buffer');
-const progress   = document.getElementById('progress');
-const timeEl     = document.getElementById('time');
-const speedInd   = document.getElementById('speedIndicator');
-const volSlider  = document.getElementById('volume');
-const volIcon    = document.getElementById('volIcon');
-const seekInput  = document.getElementById('seekStep');
-const speedBtns  = document.getElementById('speedBtns');
-const saveStatus = document.getElementById('saveStatus');
-const lessonList = document.getElementById('lessonList');
-const curNum     = document.getElementById('currentLessonNum');
-const curName    = document.getElementById('currentLessonName');
-const prevBtn    = document.getElementById('prevLesson');
-const nextBtn    = document.getElementById('nextLesson');
+const $ = id => document.getElementById(id);
+const video=$('video'), overlay=$('overlay'), badge=$('badge'),
+      toggleBtn=$('toggle'), iPlay=$('iPlay'), iPause=$('iPause'), label=$('label'),
+      fill=$('fill'), buffer=$('buffer'), progress=$('progress'), timeEl=$('time'),
+      speedInd=$('speedIndicator'), volSlider=$('volume'), volIcon=$('volIcon'),
+      seekInput=$('seekStep'), speedBtns=$('speedBtns'), saveStatus=$('saveStatus'),
+      lessonList=$('lessonList'), curNum=$('currentLessonNum'), curName=$('currentLessonName'),
+      prevBtn=$('prevLesson'), nextBtn=$('nextLesson');
 
 let currentIndex = 0;
+let isMobile = matchMedia('(hover:none) and (pointer:coarse)').matches;
 
-/* ============================================================
-   ذخیره‌سازی (per lesson)
-   ============================================================ */
+/* ===== ذخیره‌سازی ===== */
 const KEY = id => 'lesson_' + id + '_state';
-const loadState = id => {
-  try { return JSON.parse(localStorage.getItem(KEY(id)) || '{}'); }
-  catch(e){ return {}; }
-};
-const saveState = (id, data) => {
-  try { localStorage.setItem(KEY(id), JSON.stringify(data)); } catch(e){}
-};
+const loadState = id => { try { return JSON.parse(localStorage.getItem(KEY(id))||'{}'); } catch(e){ return {}; } };
+const saveState = (id,data) => { try { localStorage.setItem(KEY(id), JSON.stringify(data)); } catch(e){} };
 
-/* ============================================================
-   ساخت لیست جلسات
-   ============================================================ */
+/* ===== لیست ===== */
 function renderLessonList(){
   lessonList.innerHTML = '';
-  LESSONS.forEach((lesson, i) => {
+  LESSONS.forEach((lesson,i)=>{
     const state = loadState(lesson.id);
-    const pct   = state.duration ? Math.min(100, (state.time / state.duration) * 100) : 0;
+    const pct = state.duration ? Math.min(100,(state.time/state.duration)*100) : 0;
     const watched = pct >= 95;
-
     const el = document.createElement('div');
-    el.className = 'lesson-item' + (i === currentIndex ? ' active' : '') +
-                   (watched ? ' watched' : '');
+    el.className = 'lesson-item'+(i===currentIndex?' active':'')+(watched?' watched':'');
     el.dataset.index = i;
     el.innerHTML = `
       <div class="num">${lesson.id}</div>
       <div class="info">
         <div class="name">${lesson.name}</div>
-        <div class="status">${pct > 1 ? Math.floor(pct) + '٪ دیده شده' : 'دیده نشده'}</div>
+        <div class="status">${pct>1?Math.floor(pct)+'٪ دیده شده':'دیده نشده'}</div>
       </div>
       <div class="check">✓</div>
-      ${pct > 1 ? `<div class="progress-mini"><div class="pfill" style="width:${pct}%"></div></div>` : ''}
+      ${pct>1?`<div class="progress-mini"><div class="pfill" style="width:${pct}%"></div></div>`:''}
     `;
     el.onclick = () => loadLesson(i);
     lessonList.appendChild(el);
   });
-  document.getElementById('lessonCount').textContent = LESSONS.length;
+  $('lessonCount').textContent = LESSONS.length;
 }
 
-/* ============================================================
-   بارگذاری یک جلسه
-   ============================================================ */
+/* ===== بارگذاری جلسه (سازگار با موبایل) ===== */
 function loadLesson(i){
-  // ذخیره وضعیت جلسه فعلی
-  if(video.duration) {
-    saveState(LESSONS[currentIndex].id, {
-      time: video.currentTime,
-      duration: video.duration,
-      rate: video.playbackRate,
-      volume: video.volume,
-      muted: video.muted
-    });
-  }
+  // ذخیره فعلی
+  if(video.duration) saveCurrent();
 
-  currentIndex = Math.max(0, Math.min(LESSONS.length - 1, i));
+  currentIndex = Math.max(0, Math.min(LESSONS.length-1, i));
   const lesson = LESSONS[currentIndex];
 
-  // اطلاعات
   curNum.textContent = lesson.id;
   curName.textContent = lesson.name;
 
-  // بارگذاری ویدیو
+   // قطع پخش قبلی
+  try { video.pause(); } catch(e){}
+
+  // تنظیم src و load (متد سازگار)
   video.src = lesson.url;
   video.load();
 
-  // بازیابی وضعیت
-  const state = loadState(lesson.id);
-  video.addEventListener('loadedmetadata', function onMeta(){
-    video.removeEventListener('loadedmetadata', onMeta);
+  // در iOS باید حتماً muted باشه تا autoplay مجاز باشه
+  video.muted = false; // ولی ما autoplay نمی‌کنیم، کاربر خودش می‌زنه
+  video.volume = 1;
 
+  // بازیابی وضعیت بعد از لود metadata
+  const onMeta = () => {
+    video.removeEventListener('loadedmetadata', onMeta);
+    const state = loadState(lesson.id);
     if(state.time && state.time < video.duration - 2){
-      video.currentTime = state.time;
+      try { video.currentTime = state.time; } catch(e){}
     }
     if(state.rate) setSpeed(state.rate);
     if(state.volume !== undefined){
@@ -486,128 +485,165 @@ function loadLesson(i){
     }
     if(state.muted !== undefined){
       video.muted = state.muted;
-      document.getElementById('iVol').style.display  = video.muted ? 'none' : '';
-      document.getElementById('iMute').style.display = video.muted ? '' : 'none';
+      $('iVol').style.display  = video.muted ? 'none' : '';
+      $('iMute').style.display = video.muted ? '' : 'none';
     }
     updateVolIcon();
     update();
-  });
+  };
+  video.addEventListener('loadedmetadata', onMeta);
 
-  // آپدیت لیست
+  // خطای لود
+  video.addEventListener('error', function onErr(){
+    video.removeEventListener('error', onErr);
+    console.error('خطای ویدیو:', video.error);
+  }, { once: true });
+
   renderLessonList();
-
-  // دکمه‌های قبلی/بعدی
   prevBtn.disabled = currentIndex === 0;
   nextBtn.disabled = currentIndex === LESSONS.length - 1;
-
-  // عنوان صفحه
   document.title = lesson.name + ' — آرشیو جلسات';
+
+  // در موبایل: overlay پخش رو نشون بده تا کاربر بزنه
+  setPaused(true);
 }
 
-/* ============================================================
-   استپ/پلی
-   ============================================================ */
+/* ===== استپ/پلی ===== */
 function setPaused(p){
-  if(p) video.pause();
-  else  video.play().catch(()=>{});
-  overlay.classList.toggle('show', p);
-  badge.classList.toggle('show', p);
-  iPlay.style.display  = p ? '' : 'none';
-  iPause.style.display = p ? 'none' : '';
-  label.textContent    = p ? 'ادامه' : 'توقف';
+  if(p){
+    try { video.pause(); } catch(e){}
+    overlay.classList.add('show');
+    badge.classList.add('show');
+    iPlay.style.display=''; iPause.style.display='none';
+    label.textContent='ادامه';
+  } else {
+    // پخش باید با کلیک کاربر باشه (iOS)
+    const p = video.play();
+    if(p && p.catch){
+      p.catch(err => {
+        console.warn('پخش ناموفق:', err);
+        // اگه خطای NotAllowedError بود، یعنی نیاز به کلیک مستقیم
+        if(err.name === 'NotAllowedError'){
+          overlay.classList.add('show');
+        }
+      });
+    }
+    overlay.classList.remove('show');
+    badge.classList.remove('show');
+    iPlay.style.display='none'; iPause.style.display='';
+    label.textContent='توقف';
+  }
 }
 
 toggleBtn.onclick = () => setPaused(!video.paused);
-overlay.onclick   = () => setPaused(false);
-video.addEventListener('click', () => setPaused(!video.paused));
+overlay.onclick = () => setPaused(false);
+
+// کلیک روی ویدیو → استپ/پلی
+video.addEventListener('click', (e) => {
+  e.preventDefault();
+  setPaused(!video.paused);
+});
 
 video.addEventListener('play', () => {
   overlay.classList.remove('show');
   badge.classList.remove('show');
-  iPlay.style.display  = 'none';
-  iPause.style.display = '';
-  label.textContent    = 'توقف';
+  iPlay.style.display='none'; iPause.style.display='';
+  label.textContent='توقف';
 });
-video.addEventListener('pause', () => { if(!video.ended) setPaused(true); });
+video.addEventListener('pause', () => {
+  if(!video.ended){
+    overlay.classList.add('show');
+    badge.classList.add('show');
+    iPlay.style.display=''; iPause.style.display='none';
+    label.textContent='ادامه';
+  }
+});
 video.addEventListener('ended', () => {
   setPaused(true);
-  // علامت دیده‌شده
-  saveState(LESSONS[currentIndex].id, { time: 0, duration: video.duration });
+  saveState(LESSONS[currentIndex].id, { time:0, duration:video.duration });
   renderLessonList();
 });
 
-/* ============================================================
-   زمان
-   ============================================================ */
+/* ===== زمان ===== */
 const fmt = s => {
   if(!isFinite(s)) return '00:00';
-  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = Math.floor(s%60);
-  const mm = String(m).padStart(2,'0'), ss = String(sec).padStart(2,'0');
-  return h > 0 ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
+  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=Math.floor(s%60);
+  return h>0 ? `${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`
+             : `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
 };
-
 function update(){
   if(video.duration){
-    fill.style.width = (video.currentTime / video.duration * 100) + '%';
+    fill.style.width = (video.currentTime/video.duration*100)+'%';
     timeEl.textContent = `${fmt(video.currentTime)} / ${fmt(video.duration)}`;
   }
   if(video.buffered.length){
-    const end = video.buffered.end(video.buffered.length - 1);
-    if(video.duration) buffer.style.width = (end / video.duration * 100) + '%';
+    const end = video.buffered.end(video.buffered.length-1);
+    if(video.duration) buffer.style.width = (end/video.duration*100)+'%';
   }
 }
 video.addEventListener('timeupdate', update);
 video.addEventListener('loadedmetadata', update);
 video.addEventListener('progress', update);
 
-progress.addEventListener('click', e => {
+/* progress bar — هم mouse هم touch */
+let progressDragging = false;
+function seekFromProgress(clientX){
   const r = progress.getBoundingClientRect();
-  if(video.duration){
-    video.currentTime = ((e.clientX - r.left) / r.width) * video.duration;
-    saveCurrent();
-  }
+  const ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
+  if(video.duration) video.currentTime = ratio * video.duration;
+}
+progress.addEventListener('mousedown', e => { progressDragging=true; seekFromProgress(e.clientX); });
+document.addEventListener('mousemove', e => { if(progressDragging) seekFromProgress(e.clientX); });
+document.addEventListener('mouseup', () => { if(progressDragging){ progressDragging=false; saveCurrent(); } });
+
+progress.addEventListener('touchstart', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  seekFromProgress(t.clientX);
+}, { passive:false });
+progress.addEventListener('touchmove', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  seekFromProgress(t.clientX);
+}, { passive:false });
+progress.addEventListener('touchend', () => saveCurrent());
+
+progress.addEventListener('click', e => {
+  if(!('ontouchstart' in window)) seekFromProgress(e.clientX);
 });
 
-/* ============================================================
-   جلو/عقب
-   ============================================================ */
+/* ===== جلو/عقب ===== */
 function seekBy(dir){
   const step = parseInt(seekInput.value) || 10;
-  video.currentTime = Math.max(0, Math.min(video.duration || 0,
-    video.currentTime + dir * step));
+  video.currentTime = Math.max(0, Math.min(video.duration||0, video.currentTime + dir*step));
   saveCurrent();
 }
-document.getElementById('rw').onclick = () => seekBy(-1);
-document.getElementById('fw').onclick = () => seekBy(1);
+$('rw').onclick = () => seekBy(-1);
+$('fw').onclick = () => seekBy(1);
 
-/* ============================================================
-   صدا
-   ============================================================ */
+/* ===== صدا ===== */
 volSlider.addEventListener('input', () => {
   video.volume = volSlider.value / 100;
-  video.muted  = video.volume === 0;
+  video.muted = video.volume === 0;
   updateVolIcon();
   saveCurrent();
 });
 function updateVolIcon(){
-  volIcon.textContent = video.muted || video.volume === 0 ? '🔇'
+  volIcon.textContent = (video.muted || video.volume===0) ? '🔇'
                       : video.volume < 0.5 ? '🔉' : '🔊';
 }
-document.getElementById('mute').onclick = () => {
+$('mute').onclick = () => {
   video.muted = !video.muted;
-  document.getElementById('iVol').style.display  = video.muted ? 'none' : '';
-  document.getElementById('iMute').style.display = video.muted ? '' : 'none';
-  updateVolIcon();
-  saveCurrent();
+  $('iVol').style.display  = video.muted?'none':'';
+  $('iMute').style.display = video.muted?'':'none';
+  updateVolIcon(); saveCurrent();
 };
 
-/* ============================================================
-   سرعت
-   ============================================================ */
+/* ===== سرعت ===== */
 function setSpeed(rate){
-  video.playbackRate = rate;
+  try { video.playbackRate = rate; } catch(e){}
   [...speedBtns.children].forEach(b => {
-    b.classList.toggle('active', parseFloat(b.dataset.speed) === rate);
+    b.classList.toggle('active', parseFloat(b.dataset.speed)===rate);
   });
   speedInd.textContent = rate + 'x';
   speedInd.classList.add('show');
@@ -620,108 +656,97 @@ speedBtns.addEventListener('click', e => {
   if(btn) setSpeed(parseFloat(btn.dataset.speed));
 });
 
-/* ============================================================
-   تمام‌صفحه
-   ============================================================ */
-document.getElementById('fs').onclick = () => {
+/* ===== تمام‌صفحه (سازگار موبایل) ===== */
+$('fs').onclick = () => {
   const card = document.querySelector('.player-card');
-  if(!document.fullscreenElement) card.requestFullscreen?.();
-  else document.exitFullscreen?.();
+  const videoEl = video;
+  const req = card.requestFullscreen || card.webkitRequestFullscreen || videoEl.webkitEnterFullscreen;
+  if(!document.fullscreenElement && !document.webkitFullscreenElement){
+    if(card.requestFullscreen) card.requestFullscreen().catch(()=>{});
+    else if(card.webkitRequestFullscreen) card.webkitRequestFullscreen();
+    else if(videoEl.webkitEnterFullscreen) videoEl.webkitEnterFullscreen(); // iOS Safari
+  } else {
+    if(document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
 };
 
-/* ============================================================
-   ذخیره دوره‌ای
-   ============================================================ */
+/* ===== ذخیره دوره‌ای ===== */
 let saveTimer;
 function saveCurrent(){
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     if(!video.duration) return;
     saveState(LESSONS[currentIndex].id, {
-      time: video.currentTime,
-      duration: video.duration,
-      rate: video.playbackRate,
-      volume: video.volume,
-      muted: video.muted
+      time: video.currentTime, duration: video.duration,
+      rate: video.playbackRate, volume: video.volume, muted: video.muted
     });
     saveStatus.classList.add('show');
     setTimeout(() => saveStatus.classList.remove('show'), 1200);
-    // آپدیت لیست کنار
     updateLessonProgressBadge();
   }, 800);
 }
 video.addEventListener('timeupdate', saveCurrent);
 window.addEventListener('beforeunload', saveCurrent);
+document.addEventListener('visibilitychange', () => {
+  if(document.hidden) saveCurrent();
+});
 
 function updateLessonProgressBadge(){
   const el = lessonList.querySelector(`.lesson-item[data-index="${currentIndex}"]`);
   if(!el || !video.duration) return;
-  const pct = Math.min(100, (video.currentTime / video.duration) * 100);
+  const pct = Math.min(100,(video.currentTime/video.duration)*100);
   const statusEl = el.querySelector('.status');
-  if(statusEl) statusEl.textContent = pct > 1 ? Math.floor(pct) + '٪ دیده شده' : 'دیده نشده';
-
-  // progress bar mini
+  if(statusEl) statusEl.textContent = pct>1 ? Math.floor(pct)+'٪ دیده شده' : 'دیده نشده';
   let mini = el.querySelector('.progress-mini');
-  if(pct > 1){
+  if(pct>1){
     if(!mini){
       mini = document.createElement('div');
-      mini.className = 'progress-mini';
-      mini.innerHTML = '<div class="pfill"></div>';
+      mini.className='progress-mini';
+      mini.innerHTML='<div class="pfill"></div>';
       el.appendChild(mini);
     }
-    mini.querySelector('.pfill').style.width = pct + '%';
+    mini.querySelector('.pfill').style.width = pct+'%';
   }
-  if(pct >= 95) el.classList.add('watched');
+  if(pct>=95) el.classList.add('watched');
 }
 
-/* ============================================================
-   کلیدهای میان‌بر
-   ============================================================ */
+/* ===== میان‌برها (فقط دسکتاپ) ===== */
 document.addEventListener('keydown', e => {
+  if(isMobile) return;
   if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
-
-  const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
-
+  const speeds = [0.5,0.75,1,1.25,1.5,2];
   switch(e.code){
     case 'Space': e.preventDefault(); setPaused(!video.paused); break;
     case 'ArrowLeft':  e.preventDefault(); seekBy(-1); break;
     case 'ArrowRight': e.preventDefault(); seekBy(1); break;
-    case 'ArrowUp':
-      e.preventDefault();
-      video.volume = Math.min(1, video.volume + 0.1);
-      volSlider.value = video.volume * 100;
+    case 'ArrowUp': e.preventDefault();
+      video.volume=Math.min(1,video.volume+0.1); volSlider.value=video.volume*100;
       updateVolIcon(); saveCurrent(); break;
-    case 'ArrowDown':
-      e.preventDefault();
-      video.volume = Math.max(0, video.volume - 0.1);
-      volSlider.value = video.volume * 100;
+    case 'ArrowDown': e.preventDefault();
+      video.volume=Math.max(0,video.volume-0.1); volSlider.value=video.volume*100;
       updateVolIcon(); saveCurrent(); break;
-    case 'KeyM': e.preventDefault(); document.getElementById('mute').click(); break;
-    case 'KeyF': e.preventDefault(); document.getElementById('fs').click(); break;
+    case 'KeyM': e.preventDefault(); $('mute').click(); break;
+    case 'KeyF': e.preventDefault(); $('fs').click(); break;
     case 'BracketLeft': {
       e.preventDefault();
       const i = speeds.indexOf(video.playbackRate);
-      setSpeed(speeds[Math.max(0, i - 1)]); break;
+      setSpeed(speeds[Math.max(0,i-1)]); break;
     }
     case 'BracketRight': {
       e.preventDefault();
       const i = speeds.indexOf(video.playbackRate);
-      setSpeed(speeds[Math.min(speeds.length - 1, i + 1)]); break;
+      setSpeed(speeds[Math.min(speeds.length-1,i+1)]); break;
     }
-    case 'KeyN': e.preventDefault(); loadLesson(currentIndex + 1); break;
-    case 'KeyP': e.preventDefault(); loadLesson(currentIndex - 1); break;
+    case 'KeyN': e.preventDefault(); loadLesson(currentIndex+1); break;
+    case 'KeyP': e.preventDefault(); loadLesson(currentIndex-1); break;
   }
 });
 
-/* ============================================================
-   دکمه‌های قبلی/بعدی
-   ============================================================ */
-prevBtn.onclick = () => loadLesson(currentIndex - 1);
-nextBtn.onclick = () => loadLesson(currentIndex + 1);
+prevBtn.onclick = () => loadLesson(currentIndex-1);
+nextBtn.onclick = () => loadLesson(currentIndex+1);
 
-/* ============================================================
-   شروع
-   ============================================================ */
+/* ===== شروع ===== */
 renderLessonList();
 loadLesson(0);
 </script>
