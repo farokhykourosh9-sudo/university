@@ -3,296 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0f1220">
-<title>آرشیو جلسات — زبان انگلیسی پیش‌دانشگاهی</title>
+<title>آرشیو جلسات</title>
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0f1220; --card:#171a2e; --card2:#1c2040; --card3:#151830;
-    --primary:#6c5ce7; --primary2:#a29bfe;
-    --text:#e8e8f0; --muted:#9aa0b4;
-    --border:rgba(255,255,255,.07);
-    --success:#4ade80; --warning:#ffc107;
-    --safe-b:env(safe-area-inset-bottom,0px);
-  }
+  :root{--bg:#0f1220;--card:#171a2e;--card2:#1c2040;--card3:#151830;
+    --primary:#6c5ce7;--primary2:#a29bfe;--text:#e8e8f0;--muted:#9aa0b4;
+    --border:rgba(255,255,255,.07);--success:#4ade80;--warning:#ffc107}
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   html,body{overflow-x:hidden}
-  body{
-    font-family:Vazirmatn,sans-serif;
+  body{font-family:Vazirmatn,sans-serif;
     background:radial-gradient(1200px 600px at 20% -10%,#241d5c 0,transparent 60%),
                radial-gradient(1000px 500px at 100% 0,#1b3a5c 0,transparent 50%),var(--bg);
-    color:var(--text);min-height:100vh;
-    padding-bottom:var(--safe-b);
-  }
-
-  /* ===== Header ===== */
-  .top-header{
-    padding:16px 14px 12px;text-align:center;
-    border-bottom:1px solid var(--border);
-    background:rgba(15,18,32,.75);backdrop-filter:blur(10px);
-    position:sticky;top:0;z-index:50;
-  }
-  .top-header h1{font-size:1.15rem;font-weight:700;line-height:1.4}
+    color:var(--text);min-height:100vh}
+  .top-header{padding:14px 12px 10px;text-align:center;border-bottom:1px solid var(--border);
+    background:rgba(15,18,32,.75);backdrop-filter:blur(10px);position:sticky;top:0;z-index:50}
+  .top-header h1{font-size:1.05rem;font-weight:700}
   .top-header h1 span{background:linear-gradient(90deg,var(--primary),var(--primary2));
     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .top-header p{color:var(--muted);margin-top:3px;font-size:.75rem}
-
-  /* ===== Layout ===== */
-  .layout{
-    max-width:1400px;margin:0 auto;padding:14px 10px;
-    display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start;
-  }
-  @media(max-width:980px){
-    .layout{grid-template-columns:1fr;gap:12px}
-    .sidebar{order:2;position:static;max-height:none}
-  }
-
-  /* ===== Player ===== */
-  .player-card{
-    background:var(--card);border:1px solid var(--border);border-radius:16px;
-    overflow:hidden;box-shadow:0 20px 40px -20px rgba(0,0,0,.7);
-  }
-  .video-wrap{position:relative;background:#000;aspect-ratio:16/9;width:100%}
-  video{
-    width:100%;height:100%;display:block;object-fit:contain;
-    background:#000;
-    -webkit-user-select:none;user-select:none;
-  }
-  /* iOS: دکمه native رو مخفی نکن که کاربر بتونه play کنه */
-  video::-webkit-media-controls-start-playback-button{display:none!important}
-  video::-webkit-media-controls{display:none!important}
-
-  .overlay{
-    position:absolute;inset:0;display:none;align-items:center;justify-content:center;
-    background:rgba(10,10,20,.55);backdrop-filter:blur(4px);cursor:pointer;
-    z-index:5;transition:opacity .25s;
-  }
+  .top-header p{color:var(--muted);margin-top:2px;font-size:.7rem}
+  .layout{max-width:1400px;margin:0 auto;padding:10px 8px;
+    display:grid;grid-template-columns:1fr 320px;gap:14px;align-items:start}
+  @media(max-width:980px){.layout{grid-template-columns:1fr}.sidebar{order:2;position:static;max-height:none}}
+  .player-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;
+    box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+  .video-wrap{position:relative;background:#000;width:100%;aspect-ratio:16/9}
+  video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+  .overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    background:rgba(10,10,20,.55);backdrop-filter:blur(4px);cursor:pointer;z-index:5}
   .overlay.show{display:flex}
-  .overlay .big-play{
-    width:80px;height:80px;border-radius:50%;
+  .overlay .big-play{width:76px;height:76px;border-radius:50%;
     background:linear-gradient(135deg,var(--primary),var(--primary2));
     display:flex;align-items:center;justify-content:center;
-    box-shadow:0 10px 30px rgba(108,92,231,.5);transition:transform .2s;
-  }
-  .overlay:active .big-play{transform:scale(.95)}
-  .overlay svg{width:32px;height:32px;fill:#fff;margin-right:-4px}
-
-  .speed-indicator{
-    position:absolute;top:10px;left:10px;z-index:6;
-    background:rgba(108,92,231,.9);color:#fff;padding:5px 12px;border-radius:99px;
-    font-size:.72rem;font-weight:600;opacity:0;transition:opacity .25s;
-    pointer-events:none;backdrop-filter:blur(4px);
-  }
+    box-shadow:0 10px 30px rgba(108,92,231,.5)}
+  .overlay svg{width:30px;height:30px;fill:#fff;margin-right:-3px}
+  .speed-indicator{position:absolute;top:10px;left:10px;z-index:6;background:rgba(108,92,231,.9);
+    color:#fff;padding:5px 12px;border-radius:99px;font-size:.72rem;font-weight:600;
+    opacity:0;transition:opacity .25s;pointer-events:none}
   .speed-indicator.show{opacity:1}
-
-  .badge{
-    position:absolute;top:10px;right:10px;z-index:6;
-    background:rgba(255,193,7,.15);color:var(--warning);padding:5px 12px;
-    border-radius:99px;font-size:.7rem;font-weight:600;
+  .badge{position:absolute;top:10px;right:10px;z-index:6;background:rgba(255,193,7,.15);
+    color:var(--warning);padding:5px 12px;border-radius:99px;font-size:.7rem;font-weight:600;
     border:1px solid rgba(255,193,7,.3);opacity:0;transition:opacity .25s;
-    display:flex;align-items:center;gap:5px;
-  }
+    display:flex;align-items:center;gap:5px}
   .badge.show{opacity:1}
-  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--warning);
-    animation:pulse 1.2s infinite}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--warning);animation:pulse 1.2s infinite}
   @keyframes pulse{50%{opacity:.3}}
-
-  /* ===== Controls ===== */
-  .controls{
-    display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-    padding:10px 12px;background:linear-gradient(180deg,var(--card2),var(--card3));
-    border-top:1px solid var(--border);
-  }
-  .btn{
-    border:none;cursor:pointer;border-radius:10px;color:#fff;
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    transition:all .15s;font-family:inherit;flex:0 0 auto;
-    -webkit-tap-highlight-color:transparent;
-  }
+  .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;
+    background:linear-gradient(180deg,var(--card2),var(--card3));border-top:1px solid var(--border)}
+  .btn{border:none;cursor:pointer;border-radius:10px;color:#fff;display:flex;align-items:center;
+    justify-content:center;gap:6px;transition:all .15s;font-family:inherit;flex:0 0 auto}
   .btn:active{transform:scale(.94)}
-  .btn-icon{width:40px;height:40px;background:rgba(255,255,255,.06)}
-  .btn-icon:hover{background:rgba(255,255,255,.14)}
+  .btn-icon{width:38px;height:38px;background:rgba(255,255,255,.06)}
   .btn-icon svg{width:18px;height:18px;fill:#fff}
-  .btn-primary{
-    padding:0 18px;height:42px;font-size:.85rem;font-weight:600;
+  .btn-primary{padding:0 16px;height:40px;font-size:.82rem;font-weight:600;
     background:linear-gradient(135deg,var(--primary),var(--primary2));
-    box-shadow:0 6px 18px rgba(108,92,231,.35);
-  }
-  .btn-primary svg{width:16px;height:16px;fill:#fff}
-
-  .progress{
-    flex:1 1 120px;height:6px;background:rgba(255,255,255,.1);border-radius:99px;
-    cursor:pointer;position:relative;overflow:hidden;min-width:80px;
-  }
+    box-shadow:0 6px 18px rgba(108,92,231,.35)}
+  .btn-primary svg{width:15px;height:15px;fill:#fff}
+  .progress{flex:1 1 120px;height:6px;background:rgba(255,255,255,.1);border-radius:99px;
+    cursor:pointer;position:relative;overflow:hidden;min-width:80px}
   .progress .buffer{position:absolute;inset:0;background:rgba(255,255,255,.08);width:0%}
   .progress .fill{position:absolute;inset:0;width:0%;
     background:linear-gradient(90deg,var(--primary),var(--primary2));border-radius:99px}
-
-  .time{font-size:.72rem;color:var(--muted);min-width:82px;text-align:center;direction:ltr}
-
-  .settings{
-    display:flex;flex-wrap:wrap;align-items:center;gap:10px;
-    padding:10px 12px;background:var(--card3);
-    border-top:1px solid var(--border);font-size:.75rem;color:var(--muted);
-  }
+  .time{font-size:.7rem;color:var(--muted);min-width:78px;text-align:center;direction:ltr}
+  .settings{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:9px 12px;
+    background:var(--card3);border-top:1px solid var(--border);font-size:.72rem;color:var(--muted)}
   .settings label{display:flex;align-items:center;gap:6px;white-space:nowrap}
-  .settings input[type=number]{
-    width:52px;height:30px;border-radius:8px;border:1px solid var(--border);
-    background:rgba(255,255,255,.05);color:var(--text);padding:0 6px;
-    font-family:inherit;text-align:center;font-size:.8rem;direction:ltr;
-  }
-  .settings input[type=range]{
-    -webkit-appearance:none;appearance:none;width:80px;height:4px;border-radius:99px;
-    background:rgba(255,255,255,.15);outline:none;cursor:pointer;
-  }
-  .settings input[type=range]::-webkit-slider-thumb{
-    -webkit-appearance:none;width:16px;height:16px;border-radius:50%;
-    background:var(--primary2);cursor:pointer;box-shadow:0 0 6px rgba(162,155,254,.6);
-  }
-  .settings input[type=range]::-moz-range-thumb{
-    width:16px;height:16px;border:none;border-radius:50%;
-    background:var(--primary2);cursor:pointer;
-  }
+  .settings input[type=number]{width:50px;height:28px;border-radius:7px;border:1px solid var(--border);
+    background:rgba(255,255,255,.05);color:var(--text);padding:0 6px;font-family:inherit;
+    text-align:center;font-size:.78rem;direction:ltr}
+  .settings input[type=range]{-webkit-appearance:none;appearance:none;width:70px;height:4px;
+    border-radius:99px;background:rgba(255,255,255,.15);outline:none;cursor:pointer}
+  .settings input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;
+    border-radius:50%;background:var(--primary2);cursor:pointer}
   .speed-btns{display:flex;gap:3px;flex-wrap:wrap}
-  .speed-btns button{
-    border:1px solid var(--border);background:rgba(255,255,255,.05);color:var(--text);
-    padding:5px 8px;border-radius:7px;font-family:inherit;font-size:.72rem;
-    cursor:pointer;transition:all .15s;
-  }
-  .speed-btns button.active{
-    background:linear-gradient(135deg,var(--primary),var(--primary2));
-    border-color:transparent;color:#fff;font-weight:600;
-  }
-  .save-status{
-    font-size:.7rem;color:var(--success);opacity:0;transition:opacity .3s;
-    display:flex;align-items:center;gap:4px;
-  }
+  .speed-btns button{border:1px solid var(--border);background:rgba(255,255,255,.05);
+    color:var(--text);padding:4px 7px;border-radius:6px;font-family:inherit;font-size:.7rem;
+    cursor:pointer;transition:all .15s}
+  .speed-btns button.active{background:linear-gradient(135deg,var(--primary),var(--primary2));
+    border-color:transparent;color:#fff;font-weight:600}
+  .save-status{font-size:.68rem;color:var(--success);opacity:0;transition:opacity .3s}
   .save-status.show{opacity:1}
-
-  /* ===== اطلاعات جلسه ===== */
-  .lesson-info{
-    padding:12px 14px;background:var(--card2);
-    border-top:1px solid var(--border);
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    flex-wrap:wrap;
-  }
-  .lesson-info .title{font-size:.9rem;font-weight:700;min-width:0;flex:1}
+  .lesson-info{padding:10px 12px;background:var(--card2);border-top:1px solid var(--border);
+    display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .lesson-info .title{font-size:.82rem;font-weight:700;flex:1;min-width:0}
   .lesson-info .title span{color:var(--primary2)}
   .lesson-info .nav-btns{display:flex;gap:6px}
-  .lesson-info .nav-btns button{
-    background:rgba(255,255,255,.06);border:1px solid var(--border);
-    color:var(--text);padding:7px 12px;border-radius:9px;
-    font-family:inherit;font-size:.75rem;cursor:pointer;
-    display:flex;align-items:center;gap:4px;transition:all .15s;
-  }
-  .lesson-info .nav-btns button:hover{background:rgba(255,255,255,.14)}
+  .lesson-info .nav-btns button{background:rgba(255,255,255,.06);border:1px solid var(--border);
+    color:var(--text);padding:6px 11px;border-radius:8px;font-family:inherit;font-size:.72rem;
+    cursor:pointer;transition:all .15s}
   .lesson-info .nav-btns button:disabled{opacity:.35;cursor:not-allowed}
-
-  /* ===== Sidebar ===== */
-  .sidebar{
-    background:var(--card);border:1px solid var(--border);border-radius:16px;
-    padding:14px;position:sticky;top:96px;max-height:calc(100vh - 120px);
-    display:flex;flex-direction:column;
-  }
-  .sidebar h2{
-    font-size:.9rem;font-weight:700;margin-bottom:10px;
-    display:flex;align-items:center;justify-content:space-between;
-  }
-  .sidebar h2 .count{
-    background:rgba(108,92,231,.2);color:var(--primary2);
-    font-size:.7rem;padding:2px 10px;border-radius:99px;font-weight:600;
-  }
-  .lesson-list{
-    overflow-y:auto;flex:1;margin:0 -6px;padding:0 6px;
-    display:flex;flex-direction:column;gap:5px;
-    -webkit-overflow-scrolling:touch;
-  }
-  .lesson-list::-webkit-scrollbar{width:6px}
-  .lesson-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:99px}
-
-  .lesson-item{
-    display:flex;align-items:center;gap:10px;padding:9px 10px;
-    border-radius:10px;cursor:pointer;transition:all .15s;
-    border:1px solid transparent;position:relative;
-  }
-  .lesson-item:hover{background:rgba(255,255,255,.05)}
-  .lesson-item.active{
-    background:linear-gradient(135deg,rgba(108,92,231,.25),rgba(162,155,254,.15));
-    border-color:rgba(162,155,254,.4);
-  }
-  .lesson-item .num{
-    flex:0 0 30px;height:30px;border-radius:8px;
-    background:rgba(255,255,255,.06);
-    display:flex;align-items:center;justify-content:center;
-    font-size:.78rem;font-weight:700;color:var(--muted);
-  }
-  .lesson-item.active .num{
-    background:linear-gradient(135deg,var(--primary),var(--primary2));
-    color:#fff;
-  }
+  .sidebar{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;
+    position:sticky;top:88px;max-height:calc(100vh - 110px);display:flex;flex-direction:column}
+  .sidebar h2{font-size:.85rem;font-weight:700;margin-bottom:10px;display:flex;
+    align-items:center;justify-content:space-between}
+  .sidebar h2 .count{background:rgba(108,92,231,.2);color:var(--primary2);font-size:.68rem;
+    padding:2px 9px;border-radius:99px;font-weight:600}
+  .lesson-list{overflow-y:auto;flex:1;margin:0 -4px;padding:0 4px;display:flex;
+    flex-direction:column;gap:4px;-webkit-overflow-scrolling:touch}
+  .lesson-item{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;
+    cursor:pointer;transition:all .15s;border:1px solid transparent;position:relative}
+  .lesson-item.active{background:linear-gradient(135deg,rgba(108,92,231,.25),rgba(162,155,254,.15));
+    border-color:rgba(162,155,254,.4)}
+  .lesson-item .num{flex:0 0 28px;height:28px;border-radius:7px;background:rgba(255,255,255,.06);
+    display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;color:var(--muted)}
+  .lesson-item.active .num{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}
   .lesson-item .info{flex:1;min-width:0}
-  .lesson-item .info .name{font-size:.82rem;font-weight:600;color:var(--text)}
-  .lesson-item .info .status{
-    font-size:.68rem;color:var(--muted);display:flex;align-items:center;gap:4px;margin-top:2px;
-  }
-  .lesson-item .progress-mini{
-    position:absolute;bottom:5px;left:10px;right:10px;height:2px;
-    background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;
-  }
-  .lesson-item .progress-mini .pfill{
-    height:100%;background:linear-gradient(90deg,var(--primary),var(--primary2));
-    border-radius:99px;
-  }
-  .lesson-item .check{
-    flex:0 0 auto;color:var(--success);font-size:.85rem;display:none;
-  }
+  .lesson-item .info .name{font-size:.78rem;font-weight:600}
+  .lesson-item .info .status{font-size:.65rem;color:var(--muted);margin-top:2px}
+  .lesson-item .progress-mini{position:absolute;bottom:4px;left:9px;right:9px;height:2px;
+    background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+  .lesson-item .progress-mini .pfill{height:100%;
+    background:linear-gradient(90deg,var(--primary),var(--primary2))}
+  .lesson-item .check{color:var(--success);font-size:.82rem;display:none}
   .lesson-item.watched .check{display:block}
-
-  /* ===== Shortcuts ===== */
-  .shortcuts{
-    margin-top:14px;padding:12px 14px;
-    background:rgba(255,255,255,.03);border:1px solid var(--border);
-    border-radius:12px;font-size:.75rem;color:var(--muted);line-height:2;
-  }
-  .shortcuts h3{font-size:.82rem;color:var(--text);margin-bottom:6px;font-weight:600}
-  .shortcuts kbd{
-    display:inline-block;background:rgba(255,255,255,.1);color:var(--text);
-    padding:2px 7px;border-radius:5px;font-family:monospace;font-size:.7rem;
-    border:1px solid var(--border);margin:0 2px;
-  }
-  /* در موبایل میان‌برها رو مخفی کن */
-  @media(hover:none) and (pointer:coarse){
-    .shortcuts{display:none}
-  }
-
-  /* ===== Responsive ===== */
   @media(max-width:600px){
-    .top-header h1{font-size:1rem}
-    .top-header p{font-size:.7rem}
-    .layout{padding:10px 6px}
+    .layout{padding:8px 5px}
     .controls{gap:6px;padding:8px 10px}
     .btn-icon{width:36px;height:36px}
-    .btn-icon svg{width:16px;height:16px}
     .btn-primary{padding:0 12px;height:38px;font-size:.78rem}
-    .btn-primary svg{width:14px;height:14px}
-    .time{min-width:70px;font-size:.68rem}
     .progress{flex-basis:100%;order:20;margin-top:4px}
-    .settings{gap:8px;padding:8px 10px;font-size:.72rem}
-    .settings input[type=range]{width:60px}
-    .speed-btns button{padding:4px 7px;font-size:.68rem}
-    .lesson-info{padding:10px 12px}
-    .lesson-info .title{font-size:.82rem;width:100%}
-    .lesson-info .nav-btns{width:100%;justify-content:space-between}
-    .lesson-info .nav-btns button{flex:1;justify-content:center}
-    .video-wrap{aspect-ratio:16/9}
-    .overlay .big-play{width:70px;height:70px}
-    .overlay svg{width:28px;height:28px}
-  }
-
-  @media(max-width:380px){
-    .btn-icon{width:34px;height:34px}
-    .btn-primary{padding:0 10px;height:36px;font-size:.74rem}
-    .speed-btns button{padding:3px 6px;font-size:.65rem}
+    .lesson-info .title{font-size:.78rem;width:100%}
+    .lesson-info .nav-btns{width:100%}
+    .lesson-info .nav-btns button{flex:1}
   }
 </style>
 </head>
@@ -300,59 +131,42 @@
 
 <header class="top-header">
   <h1>آرشیو جلسات <span>زبان انگلیسی پیش‌دانشگاهی</span></h1>
-  <p>۱۲ جلسه — استپ، تغییر سرعت، ذخیره محل توقف</p>
+  <p>۱۲ جلسه</p>
 </header>
 
 <div class="layout">
   <main>
     <div class="player-card">
       <div class="video-wrap">
-        <video id="video"
-               preload="metadata"
-               playsinline
-               webkit-playsinline
-               x5-playsinline
-               crossorigin="anonymous"></video>
-
+        <!-- ⚠️ crossorigin حذف شد، preload=auto -->
+        <video id="video" preload="auto" playsinline webkit-playsinline x5-playsinline controls></video>
         <div class="speed-indicator" id="speedIndicator">1x</div>
         <div class="badge" id="badge"><span class="dot"></span> متوقف شده</div>
-
         <div class="overlay" id="overlay">
           <div class="big-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
         </div>
       </div>
 
       <div class="controls">
-        <button class="btn btn-icon" id="rw" title="عقب">
-          <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
-        </button>
+        <button class="btn btn-icon" id="rw"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></button>
         <button class="btn btn-primary" id="toggle">
           <svg id="iPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
           <svg id="iPause" viewBox="0 0 24 24" style="display:none"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
           <span id="label">پخش</span>
         </button>
-        <button class="btn btn-icon" id="fw" title="جلو">
-          <svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/></svg>
-        </button>
+        <button class="btn btn-icon" id="fw"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/></svg></button>
         <div class="time" id="time">00:00 / 00:00</div>
-        <button class="btn btn-icon" id="mute" title="بی‌صدا">
+        <button class="btn btn-icon" id="mute">
           <svg id="iVol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
           <svg id="iMute" viewBox="0 0 24 24" style="display:none"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
         </button>
-        <button class="btn btn-icon" id="fs" title="تمام‌صفحه">
-          <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
-        </button>
-        <div class="progress" id="progress">
-          <div class="buffer" id="buffer"></div>
-          <div class="fill" id="fill"></div>
-        </div>
+        <button class="btn btn-icon" id="fs"><svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
+        <div class="progress" id="progress"><div class="buffer" id="buffer"></div><div class="fill" id="fill"></div></div>
       </div>
 
       <div class="settings">
         <label>پرش: <input type="number" id="seekStep" value="10" min="1" max="120" inputmode="numeric"> ثانیه</label>
-        <label><span id="volIcon">🔊</span>
-          <input type="range" id="volume" min="0" max="100" value="100">
-        </label>
+        <label><span id="volIcon">🔊</span><input type="range" id="volume" min="0" max="100" value="100"></label>
         <label>سرعت:
           <div class="speed-btns" id="speedBtns">
             <button data-speed="0.5">0.5x</button>
@@ -374,14 +188,6 @@
         </div>
       </div>
     </div>
-
-    <div class="shortcuts">
-      <h3>⌨️ کلیدهای میان‌بر</h3>
-      <kbd>Space</kbd> توقف/ادامه · <kbd>←</kbd> عقب · <kbd>→</kbd> جلو ·
-      <kbd>↑</kbd> صدا زیاد · <kbd>↓</kbd> صدا کم · <kbd>M</kbd> بی‌صدا ·
-      <kbd>F</kbd> تمام‌صفحه · <kbd>[</kbd> کاهش سرعت · <kbd>]</kbd> افزایش سرعت ·
-      <kbd>N</kbd> جلسه بعد · <kbd>P</kbd> جلسه قبل
-    </div>
   </main>
 
   <aside class="sidebar">
@@ -391,7 +197,6 @@
 </div>
 
 <script>
-/* 📌 لیست جلسات — لینک‌های واقعی رو اینجا بذار */
 const LESSONS = [
   { id: 1,  name: 'جلسه اول',     url: 'https://dl.iauec.ac.ir/l_english/pish1.mp4' },
   { id: 2,  name: 'جلسه دوم',     url: 'https://dl.iauec.ac.ir/l_english/pish2.mp4' },
@@ -408,345 +213,138 @@ const LESSONS = [
 ];
 
 const $ = id => document.getElementById(id);
-const video=$('video'), overlay=$('overlay'), badge=$('badge'),
-      toggleBtn=$('toggle'), iPlay=$('iPlay'), iPause=$('iPause'), label=$('label'),
-      fill=$('fill'), buffer=$('buffer'), progress=$('progress'), timeEl=$('time'),
-      speedInd=$('speedIndicator'), volSlider=$('volume'), volIcon=$('volIcon'),
-      seekInput=$('seekStep'), speedBtns=$('speedBtns'), saveStatus=$('saveStatus'),
-      lessonList=$('lessonList'), curNum=$('currentLessonNum'), curName=$('currentLessonName'),
-      prevBtn=$('prevLesson'), nextBtn=$('nextLesson');
-
+const video=$('video');
 let currentIndex = 0;
-let isMobile = matchMedia('(hover:none) and (pointer:coarse)').matches;
-
-/* ===== ذخیره‌سازی ===== */
 const KEY = id => 'lesson_' + id + '_state';
 const loadState = id => { try { return JSON.parse(localStorage.getItem(KEY(id))||'{}'); } catch(e){ return {}; } };
-const saveState = (id,data) => { try { localStorage.setItem(KEY(id), JSON.stringify(data)); } catch(e){} };
+const saveState = (id,d) => { try { localStorage.setItem(KEY(id),JSON.stringify(d)); } catch(e){} };
 
-/* ===== لیست ===== */
 function renderLessonList(){
-  lessonList.innerHTML = '';
-  LESSONS.forEach((lesson,i)=>{
-    const state = loadState(lesson.id);
-    const pct = state.duration ? Math.min(100,(state.time/state.duration)*100) : 0;
-    const watched = pct >= 95;
-    const el = document.createElement('div');
-    el.className = 'lesson-item'+(i===currentIndex?' active':'')+(watched?' watched':'');
-    el.dataset.index = i;
-    el.innerHTML = `
-      <div class="num">${lesson.id}</div>
-      <div class="info">
-        <div class="name">${lesson.name}</div>
-        <div class="status">${pct>1?Math.floor(pct)+'٪ دیده شده':'دیده نشده'}</div>
-      </div>
+  const list = $('lessonList'); list.innerHTML='';
+  LESSONS.forEach((l,i)=>{
+    const s=loadState(l.id);
+    const pct=s.duration?Math.min(100,(s.time/s.duration)*100):0;
+    const el=document.createElement('div');
+    el.className='lesson-item'+(i===currentIndex?' active':'')+(pct>=95?' watched':'');
+    el.dataset.index=i;
+    el.innerHTML=`<div class="num">${l.id}</div>
+      <div class="info"><div class="name">${l.name}</div>
+      <div class="status">${pct>1?Math.floor(pct)+'٪ دیده شده':'دیده نشده'}</div></div>
       <div class="check">✓</div>
-      ${pct>1?`<div class="progress-mini"><div class="pfill" style="width:${pct}%"></div></div>`:''}
-    `;
-    el.onclick = () => loadLesson(i);
-    lessonList.appendChild(el);
+      ${pct>1?`<div class="progress-mini"><div class="pfill" style="width:${pct}%"></div></div>`:''}`;
+    el.onclick=()=>loadLesson(i);
+    list.appendChild(el);
   });
-  $('lessonCount').textContent = LESSONS.length;
+  $('lessonCount').textContent=LESSONS.length;
 }
 
-/* ===== بارگذاری جلسه (سازگار با موبایل) ===== */
 function loadLesson(i){
-  // ذخیره فعلی
   if(video.duration) saveCurrent();
+  currentIndex=Math.max(0,Math.min(LESSONS.length-1,i));
+  const l=LESSONS[currentIndex];
+  $('currentLessonNum').textContent=l.id;
+  $('currentLessonName').textContent=l.name;
 
-  currentIndex = Math.max(0, Math.min(LESSONS.length-1, i));
-  const lesson = LESSONS[currentIndex];
-
-  curNum.textContent = lesson.id;
-  curName.textContent = lesson.name;
-
-   // قطع پخش قبلی
-  try { video.pause(); } catch(e){}
-
-  // تنظیم src و load (متد سازگار)
-  video.src = lesson.url;
+  try{video.pause();}catch(e){}
+  video.src = l.url;
   video.load();
 
-  // در iOS باید حتماً muted باشه تا autoplay مجاز باشه
-  video.muted = false; // ولی ما autoplay نمی‌کنیم، کاربر خودش می‌زنه
-  video.volume = 1;
-
-  // بازیابی وضعیت بعد از لود metadata
-  const onMeta = () => {
+  // ⚠️ بعد از load، منتظر canplay بمون
+  video.addEventListener('loadedmetadata', function onMeta(){
     video.removeEventListener('loadedmetadata', onMeta);
-    const state = loadState(lesson.id);
-    if(state.time && state.time < video.duration - 2){
-      try { video.currentTime = state.time; } catch(e){}
-    }
-    if(state.rate) setSpeed(state.rate);
-    if(state.volume !== undefined){
-      video.volume = state.volume;
-      volSlider.value = state.volume * 100;
-    }
-    if(state.muted !== undefined){
-      video.muted = state.muted;
-      $('iVol').style.display  = video.muted ? 'none' : '';
-      $('iMute').style.display = video.muted ? '' : 'none';
-    }
-    updateVolIcon();
-    update();
-  };
-  video.addEventListener('loadedmetadata', onMeta);
+    const s=loadState(l.id);
+    if(s.time && s.time < video.duration - 2){ try{video.currentTime=s.time;}catch(e){} }
+    if(s.rate) setSpeed(s.rate);
+    if(s.volume!==undefined){ video.volume=s.volume; $('volume').value=s.volume*100; }
+    if(s.muted!==undefined){ video.muted=s.muted; $('iVol').style.display=video.muted?'none':''; $('iMute').style.display=video.muted?'':'none'; }
+    updateVolIcon(); update();
+    overlay.classList.add('show');
+    iPlay.style.display=''; iPause.style.display='none'; label.textContent='پخش';
+  }, { once:true });
 
-  // خطای لود
   video.addEventListener('error', function onErr(){
     video.removeEventListener('error', onErr);
     console.error('خطای ویدیو:', video.error);
-  }, { once: true });
+    // پیام خطا رو تو overlay نشون بده
+    overlay.classList.add('show');
+    overlay.innerHTML = `<div style="text-align:center;padding:20px;color:#ff9b9b">
+      ❌ ویدیو لود نشد<br><small style="color:#9aa0b4;font-size:.7rem">${l.url}</small><br>
+      <small style="color:#9aa0b4;font-size:.7rem">کد خطا: ${video.error?video.error.code:'?'}</small>
+    </div>`;
+  }, { once:true });
 
   renderLessonList();
-  prevBtn.disabled = currentIndex === 0;
-  nextBtn.disabled = currentIndex === LESSONS.length - 1;
-  document.title = lesson.name + ' — آرشیو جلسات';
-
-  // در موبایل: overlay پخش رو نشون بده تا کاربر بزنه
-  setPaused(true);
+  $('prevLesson').disabled=currentIndex===0;
+  $('nextLesson').disabled=currentIndex===LESSONS.length-1;
 }
 
-/* ===== استپ/پلی ===== */
 function setPaused(p){
-  if(p){
-    try { video.pause(); } catch(e){}
-    overlay.classList.add('show');
-    badge.classList.add('show');
-    iPlay.style.display=''; iPause.style.display='none';
-    label.textContent='ادامه';
-  } else {
-    // پخش باید با کلیک کاربر باشه (iOS)
-    const p = video.play();
-    if(p && p.catch){
-      p.catch(err => {
-        console.warn('پخش ناموفق:', err);
-        // اگه خطای NotAllowedError بود، یعنی نیاز به کلیک مستقیم
-        if(err.name === 'NotAllowedError'){
-          overlay.classList.add('show');
-        }
-      });
-    }
-    overlay.classList.remove('show');
-    badge.classList.remove('show');
-    iPlay.style.display='none'; iPause.style.display='';
-    label.textContent='توقف';
-  }
+  if(p){ try{video.pause();}catch(e){} overlay.classList.add('show'); badge.classList.add('show'); iPlay.style.display=''; iPause.style.display='none'; label.textContent='ادامه'; }
+  else { const pr=video.play(); if(pr&&pr.catch)pr.catch(e=>console.warn('play:',e)); overlay.classList.remove('show'); badge.classList.remove('show'); iPlay.style.display='none'; iPause.style.display=''; label.textContent='توقف'; }
 }
 
-toggleBtn.onclick = () => setPaused(!video.paused);
-overlay.onclick = () => setPaused(false);
+$('toggle').onclick=()=>setPaused(!video.paused);
+$('overlay').onclick=()=>setPaused(false);
+video.addEventListener('click',e=>{e.preventDefault();setPaused(!video.paused);});
+video.addEventListener('play',()=>{overlay.classList.remove('show');badge.classList.remove('show');iPlay.style.display='none';iPause.style.display='';label.textContent='توقف';});
+video.addEventListener('pause',()=>{if(!video.ended){overlay.classList.add('show');badge.classList.add('show');iPlay.style.display='';iPause.style.display='none';label.textContent='ادامه';}});
+video.addEventListener('ended',()=>{setPaused(true);saveState(LESSONS[currentIndex].id,{time:0,duration:video.duration});renderLessonList();});
 
-// کلیک روی ویدیو → استپ/پلی
-video.addEventListener('click', (e) => {
-  e.preventDefault();
-  setPaused(!video.paused);
-});
+const fmt=s=>{if(!isFinite(s))return'00:00';const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),c=Math.floor(s%60);return h>0?`${h}:${String(m).padStart(2,'0')}:${String(c).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(c).padStart(2,'0')}`;};
+function update(){if(video.duration){$('fill').style.width=(video.currentTime/video.duration*100)+'%';$('time').textContent=`${fmt(video.currentTime)} / ${fmt(video.duration)}`;}if(video.buffered.length){const e=video.buffered.end(video.buffered.length-1);if(video.duration)$('buffer').style.width=(e/video.duration*100)+'%';}}
+video.addEventListener('timeupdate',update);video.addEventListener('loadedmetadata',update);video.addEventListener('progress',update);
 
-video.addEventListener('play', () => {
-  overlay.classList.remove('show');
-  badge.classList.remove('show');
-  iPlay.style.display='none'; iPause.style.display='';
-  label.textContent='توقف';
-});
-video.addEventListener('pause', () => {
-  if(!video.ended){
-    overlay.classList.add('show');
-    badge.classList.add('show');
-    iPlay.style.display=''; iPause.style.display='none';
-    label.textContent='ادامه';
-  }
-});
-video.addEventListener('ended', () => {
-  setPaused(true);
-  saveState(LESSONS[currentIndex].id, { time:0, duration:video.duration });
-  renderLessonList();
-});
+let drag=false;
+function seekP(x){const r=$('progress').getBoundingClientRect();const ratio=Math.max(0,Math.min(1,(x-r.left)/r.width));if(video.duration)video.currentTime=ratio*video.duration;}
+$('progress').addEventListener('mousedown',e=>{drag=true;seekP(e.clientX);});
+document.addEventListener('mousemove',e=>{if(drag)seekP(e.clientX);});
+document.addEventListener('mouseup',()=>{if(drag){drag=false;saveCurrent();}});
+$('progress').addEventListener('touchstart',e=>{e.preventDefault();seekP(e.touches[0].clientX);},{passive:false});
+$('progress').addEventListener('touchmove',e=>{e.preventDefault();seekP(e.touches[0].clientX);},{passive:false});
+$('progress').addEventListener('touchend',()=>saveCurrent());
+$('progress').addEventListener('click',e=>{if(!('ontouchstart'in window))seekP(e.clientX);});
 
-/* ===== زمان ===== */
-const fmt = s => {
-  if(!isFinite(s)) return '00:00';
-  const h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=Math.floor(s%60);
-  return h>0 ? `${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`
-             : `${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
-};
-function update(){
-  if(video.duration){
-    fill.style.width = (video.currentTime/video.duration*100)+'%';
-    timeEl.textContent = `${fmt(video.currentTime)} / ${fmt(video.duration)}`;
-  }
-  if(video.buffered.length){
-    const end = video.buffered.end(video.buffered.length-1);
-    if(video.duration) buffer.style.width = (end/video.duration*100)+'%';
-  }
-}
-video.addEventListener('timeupdate', update);
-video.addEventListener('loadedmetadata', update);
-video.addEventListener('progress', update);
+function seekBy(d){const st=parseInt($('seekStep').value)||10;video.currentTime=Math.max(0,Math.min(video.duration||0,video.currentTime+d*st));saveCurrent();}
+$('rw').onclick=()=>seekBy(-1); $('fw').onclick=()=>seekBy(1);
 
-/* progress bar — هم mouse هم touch */
-let progressDragging = false;
-function seekFromProgress(clientX){
-  const r = progress.getBoundingClientRect();
-  const ratio = Math.max(0, Math.min(1, (clientX - r.left) / r.width));
-  if(video.duration) video.currentTime = ratio * video.duration;
-}
-progress.addEventListener('mousedown', e => { progressDragging=true; seekFromProgress(e.clientX); });
-document.addEventListener('mousemove', e => { if(progressDragging) seekFromProgress(e.clientX); });
-document.addEventListener('mouseup', () => { if(progressDragging){ progressDragging=false; saveCurrent(); } });
+$('volume').addEventListener('input',()=>{video.volume=$('volume').value/100;video.muted=video.volume===0;updateVolIcon();saveCurrent();});
+function updateVolIcon(){$('volIcon').textContent=(video.muted||video.volume===0)?'🔇':video.volume<0.5?'🔉':'🔊';}
+$('mute').onclick=()=>{video.muted=!video.muted;$('iVol').style.display=video.muted?'none':'';$('iMute').style.display=video.muted?'':'none';updateVolIcon();saveCurrent();};
 
-progress.addEventListener('touchstart', e => {
-  e.preventDefault();
-  const t = e.touches[0];
-  seekFromProgress(t.clientX);
-}, { passive:false });
-progress.addEventListener('touchmove', e => {
-  e.preventDefault();
-  const t = e.touches[0];
-  seekFromProgress(t.clientX);
-}, { passive:false });
-progress.addEventListener('touchend', () => saveCurrent());
+function setSpeed(r){try{video.playbackRate=r;}catch(e){}[...$('speedBtns').children].forEach(b=>b.classList.toggle('active',parseFloat(b.dataset.speed)===r));$('speedIndicator').textContent=r+'x';$('speedIndicator').classList.add('show');clearTimeout(setSpeed._t);setSpeed._t=setTimeout(()=>$('speedIndicator').classList.remove('show'),1200);saveCurrent();}
+$('speedBtns').addEventListener('click',e=>{const b=e.target.closest('button[data-speed]');if(b)setSpeed(parseFloat(b.dataset.speed));});
 
-progress.addEventListener('click', e => {
-  if(!('ontouchstart' in window)) seekFromProgress(e.clientX);
-});
+$('fs').onclick=()=>{const c=document.querySelector('.player-card');if(!document.fullscreenElement&&!document.webkitFullscreenElement){if(c.requestFullscreen)c.requestFullscreen().catch(()=>{});else if(c.webkitRequestFullscreen)c.webkitRequestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();}else{if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}};
 
-/* ===== جلو/عقب ===== */
-function seekBy(dir){
-  const step = parseInt(seekInput.value) || 10;
-  video.currentTime = Math.max(0, Math.min(video.duration||0, video.currentTime + dir*step));
-  saveCurrent();
-}
-$('rw').onclick = () => seekBy(-1);
-$('fw').onclick = () => seekBy(1);
+let saveT;
+function saveCurrent(){clearTimeout(saveT);saveT=setTimeout(()=>{if(!video.duration)return;saveState(LESSONS[currentIndex].id,{time:video.currentTime,duration:video.duration,rate:video.playbackRate,volume:video.volume,muted:video.muted});$('saveStatus').classList.add('show');setTimeout(()=>$('saveStatus').classList.remove('show'),1200);updateBadge();},800);}
+video.addEventListener('timeupdate',saveCurrent);
+window.addEventListener('beforeunload',saveCurrent);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCurrent();});
+function updateBadge(){const el=$('lessonList').querySelector(`.lesson-item[data-index="${currentIndex}"]`);if(!el||!video.duration)return;const pct=Math.min(100,(video.currentTime/video.duration)*100);const st=el.querySelector('.status');if(st)st.textContent=pct>1?Math.floor(pct)+'٪ دیده شده':'دیده نشده';let m=el.querySelector('.progress-mini');if(pct>1){if(!m){m=document.createElement('div');m.className='progress-mini';m.innerHTML='<div class="pfill"></div>';el.appendChild(m);}m.querySelector('.pfill').style.width=pct+'%';}if(pct>=95)el.classList.add('watched');}
 
-/* ===== صدا ===== */
-volSlider.addEventListener('input', () => {
-  video.volume = volSlider.value / 100;
-  video.muted = video.volume === 0;
-  updateVolIcon();
-  saveCurrent();
-});
-function updateVolIcon(){
-  volIcon.textContent = (video.muted || video.volume===0) ? '🔇'
-                      : video.volume < 0.5 ? '🔉' : '🔊';
-}
-$('mute').onclick = () => {
-  video.muted = !video.muted;
-  $('iVol').style.display  = video.muted?'none':'';
-  $('iMute').style.display = video.muted?'':'none';
-  updateVolIcon(); saveCurrent();
-};
-
-/* ===== سرعت ===== */
-function setSpeed(rate){
-  try { video.playbackRate = rate; } catch(e){}
-  [...speedBtns.children].forEach(b => {
-    b.classList.toggle('active', parseFloat(b.dataset.speed)===rate);
-  });
-  speedInd.textContent = rate + 'x';
-  speedInd.classList.add('show');
-  clearTimeout(setSpeed._t);
-  setSpeed._t = setTimeout(() => speedInd.classList.remove('show'), 1200);
-  saveCurrent();
-}
-speedBtns.addEventListener('click', e => {
-  const btn = e.target.closest('button[data-speed]');
-  if(btn) setSpeed(parseFloat(btn.dataset.speed));
-});
-
-/* ===== تمام‌صفحه (سازگار موبایل) ===== */
-$('fs').onclick = () => {
-  const card = document.querySelector('.player-card');
-  const videoEl = video;
-  const req = card.requestFullscreen || card.webkitRequestFullscreen || videoEl.webkitEnterFullscreen;
-  if(!document.fullscreenElement && !document.webkitFullscreenElement){
-    if(card.requestFullscreen) card.requestFullscreen().catch(()=>{});
-    else if(card.webkitRequestFullscreen) card.webkitRequestFullscreen();
-    else if(videoEl.webkitEnterFullscreen) videoEl.webkitEnterFullscreen(); // iOS Safari
-  } else {
-    if(document.exitFullscreen) document.exitFullscreen();
-    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
-  }
-};
-
-/* ===== ذخیره دوره‌ای ===== */
-let saveTimer;
-function saveCurrent(){
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    if(!video.duration) return;
-    saveState(LESSONS[currentIndex].id, {
-      time: video.currentTime, duration: video.duration,
-      rate: video.playbackRate, volume: video.volume, muted: video.muted
-    });
-    saveStatus.classList.add('show');
-    setTimeout(() => saveStatus.classList.remove('show'), 1200);
-    updateLessonProgressBadge();
-  }, 800);
-}
-video.addEventListener('timeupdate', saveCurrent);
-window.addEventListener('beforeunload', saveCurrent);
-document.addEventListener('visibilitychange', () => {
-  if(document.hidden) saveCurrent();
-});
-
-function updateLessonProgressBadge(){
-  const el = lessonList.querySelector(`.lesson-item[data-index="${currentIndex}"]`);
-  if(!el || !video.duration) return;
-  const pct = Math.min(100,(video.currentTime/video.duration)*100);
-  const statusEl = el.querySelector('.status');
-  if(statusEl) statusEl.textContent = pct>1 ? Math.floor(pct)+'٪ دیده شده' : 'دیده نشده';
-  let mini = el.querySelector('.progress-mini');
-  if(pct>1){
-    if(!mini){
-      mini = document.createElement('div');
-      mini.className='progress-mini';
-      mini.innerHTML='<div class="pfill"></div>';
-      el.appendChild(mini);
-    }
-    mini.querySelector('.pfill').style.width = pct+'%';
-  }
-  if(pct>=95) el.classList.add('watched');
-}
-
-/* ===== میان‌برها (فقط دسکتاپ) ===== */
-document.addEventListener('keydown', e => {
-  if(isMobile) return;
-  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
-  const speeds = [0.5,0.75,1,1.25,1.5,2];
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+  if(matchMedia('(hover:none) and (pointer:coarse)').matches)return;
+  const sp=[0.5,0.75,1,1.25,1.5,2];
   switch(e.code){
-    case 'Space': e.preventDefault(); setPaused(!video.paused); break;
-    case 'ArrowLeft':  e.preventDefault(); seekBy(-1); break;
-    case 'ArrowRight': e.preventDefault(); seekBy(1); break;
-    case 'ArrowUp': e.preventDefault();
-      video.volume=Math.min(1,video.volume+0.1); volSlider.value=video.volume*100;
-      updateVolIcon(); saveCurrent(); break;
-    case 'ArrowDown': e.preventDefault();
-      video.volume=Math.max(0,video.volume-0.1); volSlider.value=video.volume*100;
-      updateVolIcon(); saveCurrent(); break;
-    case 'KeyM': e.preventDefault(); $('mute').click(); break;
-    case 'KeyF': e.preventDefault(); $('fs').click(); break;
-    case 'BracketLeft': {
-      e.preventDefault();
-      const i = speeds.indexOf(video.playbackRate);
-      setSpeed(speeds[Math.max(0,i-1)]); break;
-    }
-    case 'BracketRight': {
-      e.preventDefault();
-      const i = speeds.indexOf(video.playbackRate);
-      setSpeed(speeds[Math.min(speeds.length-1,i+1)]); break;
-    }
-    case 'KeyN': e.preventDefault(); loadLesson(currentIndex+1); break;
-    case 'KeyP': e.preventDefault(); loadLesson(currentIndex-1); break;
+    case'Space':e.preventDefault();setPaused(!video.paused);break;
+    case'ArrowLeft':e.preventDefault();seekBy(-1);break;
+    case'ArrowRight':e.preventDefault();seekBy(1);break;
+    case'ArrowUp':e.preventDefault();video.volume=Math.min(1,video.volume+0.1);$('volume').value=video.volume*100;updateVolIcon();saveCurrent();break;
+    case'ArrowDown':e.preventDefault();video.volume=Math.max(0,video.volume-0.1);$('volume').value=video.volume*100;updateVolIcon();saveCurrent();break;
+    case'KeyM':e.preventDefault();$('mute').click();break;
+    case'KeyF':e.preventDefault();$('fs').click();break;
+    case'BracketLeft':{e.preventDefault();const i=sp.indexOf(video.playbackRate);setSpeed(sp[Math.max(0,i-1)]);break;}
+    case'BracketRight':{e.preventDefault();const i=sp.indexOf(video.playbackRate);setSpeed(sp[Math.min(sp.length-1,i+1)]);break;}
+    case'KeyN':e.preventDefault();loadLesson(currentIndex+1);break;
+    case'KeyP':e.preventDefault();loadLesson(currentIndex-1);break;
   }
 });
 
-prevBtn.onclick = () => loadLesson(currentIndex-1);
-nextBtn.onclick = () => loadLesson(currentIndex+1);
+$('prevLesson').onclick=()=>loadLesson(currentIndex-1);
+$('nextLesson').onclick=()=>loadLesson(currentIndex+1);
 
-/* ===== شروع ===== */
 renderLessonList();
 loadLesson(0);
 </script>
