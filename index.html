@@ -138,8 +138,7 @@
   <main>
     <div class="player-card">
       <div class="video-wrap">
-        <!-- ⚠️ crossorigin حذف شد، preload=auto -->
-        <video id="video" preload="auto" playsinline webkit-playsinline x5-playsinline controls></video>
+        <video id="video" preload="metadata" playsinline webkit-playsinline x5-playsinline></video>
         <div class="speed-indicator" id="speedIndicator">1x</div>
         <div class="badge" id="badge"><span class="dot"></span> متوقف شده</div>
         <div class="overlay" id="overlay">
@@ -197,156 +196,360 @@
 </div>
 
 <script>
+/* 📌 لیست جلسات — لینک‌های واقعی رو اینجا بذار */
 const LESSONS = [
-  { id: 1,  name: 'جلسه اول',     url: 'https://dl.iauec.ac.ir/l_english/pish1.mp4' },
-  { id: 2,  name: 'جلسه دوم',     url: 'https://dl.iauec.ac.ir/l_english/pish2.mp4' },
-  { id: 3,  name: 'جلسه سوم',     url: 'https://dl.iauec.ac.ir/l_english/pish3.mp4' },
-  { id: 4,  name: 'جلسه چهارم',   url: 'https://dl.iauec.ac.ir/l_english/pish4.mp4' },
-  { id: 5,  name: 'جلسه پنجم',    url: 'https://dl.iauec.ac.ir/l_english/pish5.mp4' },
-  { id: 6,  name: 'جلسه ششم',     url: 'https://dl.picofile.com/file/XXXXXXXX/pish2d.mp4' },
-  { id: 7,  name: 'جلسه هفتم',    url: 'https://dl.iauec.ac.ir/l_english/Pish7A.mp4' },
-  { id: 8,  name: 'جلسه هشتم',    url: 'https://dl.iauec.ac.ir/l_english/Pish8A.mp4' },
-  { id: 9,  name: 'جلسه نهم',     url: 'https://dl.iauec.ac.ir/l_english/Pish9A.mp4' },
-  { id: 10, name: 'جلسه دهم',     url: 'https://dl.iauec.ac.ir/l_english/Pish10A.mp4' },
-  { id: 11, name: 'جلسه یازدهم',  url: 'https://dl.iauec.ac.ir/l_english/Pish11A.mp4' },
-  { id: 12, name: 'جلسه دوازدهم', url: 'https://dl.iauec.ac.ir/l_english/Pish12A.mp4' },
+  { id: 1,  name: 'جلسه اول',     url: '' },
+  { id: 2,  name: 'جلسه دوم',     url: '' },
+  { id: 3,  name: 'جلسه سوم',     url: '' },
+  { id: 4,  name: 'جلسه چهارم',   url: '' },
+  { id: 5,  name: 'جلسه پنجم',    url: '' },
+  { id: 6,  name: 'جلسه ششم',     url: 'https://www.picofile.com/f/1juZjQVcqk/pish2d.mp4' },
+  { id: 7,  name: 'جلسه هفتم',    url: '' },
+  { id: 8,  name: 'جلسه هشتم',    url: '' },
+  { id: 9,  name: 'جلسه نهم',     url: '' },
+  { id: 10, name: 'جلسه دهم',     url: '' },
+  { id: 11, name: 'جلسه یازدهم',  url: '' },
+  { id: 12, name: 'جلسه دوازدهم', url: '' },
 ];
 
 const $ = id => document.getElementById(id);
-const video=$('video');
-let currentIndex = 0;
+const video = $('video');
+let currentIndex = -1;
+
+/* ============ ذخیره‌سازی per lesson ============ */
 const KEY = id => 'lesson_' + id + '_state';
 const loadState = id => { try { return JSON.parse(localStorage.getItem(KEY(id))||'{}'); } catch(e){ return {}; } };
 const saveState = (id,d) => { try { localStorage.setItem(KEY(id),JSON.stringify(d)); } catch(e){} };
 
+/* ============ لیست جلسات ============ */
 function renderLessonList(){
   const list = $('lessonList'); list.innerHTML='';
   LESSONS.forEach((l,i)=>{
-    const s=loadState(l.id);
-    const pct=s.duration?Math.min(100,(s.time/s.duration)*100):0;
-    const el=document.createElement('div');
-    el.className='lesson-item'+(i===currentIndex?' active':'')+(pct>=95?' watched':'');
-    el.dataset.index=i;
-    el.innerHTML=`<div class="num">${l.id}</div>
-      <div class="info"><div class="name">${l.name}</div>
-      <div class="status">${pct>1?Math.floor(pct)+'٪ دیده شده':'دیده نشده'}</div></div>
+    const s = loadState(l.id);
+    const pct = s.duration ? Math.min(100,(s.time/s.duration)*100) : 0;
+    const hasUrl = !!l.url;
+    const el = document.createElement('div');
+    el.className = 'lesson-item' + (i===currentIndex?' active':'') + (pct>=95?' watched':'');
+    el.dataset.index = i;
+    el.innerHTML = `
+      <div class="num">${l.id}</div>
+      <div class="info">
+        <div class="name">${l.name}${!hasUrl?' <span style="color:#ff9b9b;font-size:.65rem">(لینک ندارد)</span>':''}</div>
+        <div class="status">${pct>1 ? Math.floor(pct)+'٪ دیده شده' : 'دیده نشده'}</div>
+      </div>
       <div class="check">✓</div>
-      ${pct>1?`<div class="progress-mini"><div class="pfill" style="width:${pct}%"></div></div>`:''}`;
-    el.onclick=()=>loadLesson(i);
+      ${pct>1?`<div class="progress-mini"><div class="pfill" style="width:${pct}%"></div></div>`:''}
+    `;
+    el.onclick = () => loadLesson(i);
     list.appendChild(el);
   });
-  $('lessonCount').textContent=LESSONS.length;
+  $('lessonCount').textContent = LESSONS.length;
 }
 
+/* ============ بارگذاری جلسه ============ */
 function loadLesson(i){
+  if(i < 0 || i >= LESSONS.length) return;
   if(video.duration) saveCurrent();
-  currentIndex=Math.max(0,Math.min(LESSONS.length-1,i));
-  const l=LESSONS[currentIndex];
-  $('currentLessonNum').textContent=l.id;
-  $('currentLessonName').textContent=l.name;
 
-  try{video.pause();}catch(e){}
+  currentIndex = i;
+  const l = LESSONS[i];
+
+  $('currentLessonNum').textContent = l.id;
+  $('currentLessonName').textContent = l.name;
+
+  // اگه لینک نداره، پیام بده
+  if(!l.url){
+    resetOverlay();
+    overlay.innerHTML = `
+      <div style="text-align:center;padding:20px;color:#ffd76a;max-width:90%">
+        ⚠️ لینک این جلسه هنوز تنظیم نشده
+        <div style="margin-top:6px;font-size:.72rem;color:#9aa0b4">
+          تو کد آرایه LESSONS، فیلد url جلسه ${l.id} رو پر کن
+        </div>
+      </div>`;
+    overlay.classList.add('show');
+    renderLessonList();
+    $('prevLesson').disabled = currentIndex <= 0;
+    $('nextLesson').disabled = currentIndex >= LESSONS.length-1;
+    return;
+  }
+
+  try { video.pause(); } catch(e){}
+  video.removeAttribute('src');
+  video.load();
+  resetOverlay();
+
   video.src = l.url;
   video.load();
 
-  // ⚠️ بعد از load، منتظر canplay بمون
-  video.addEventListener('loadedmetadata', function onMeta(){
+  const onMeta = () => {
     video.removeEventListener('loadedmetadata', onMeta);
-    const s=loadState(l.id);
-    if(s.time && s.time < video.duration - 2){ try{video.currentTime=s.time;}catch(e){} }
-    if(s.rate) setSpeed(s.rate);
-    if(s.volume!==undefined){ video.volume=s.volume; $('volume').value=s.volume*100; }
-    if(s.muted!==undefined){ video.muted=s.muted; $('iVol').style.display=video.muted?'none':''; $('iMute').style.display=video.muted?'':'none'; }
-    updateVolIcon(); update();
-    overlay.classList.add('show');
-    iPlay.style.display=''; iPause.style.display='none'; label.textContent='پخش';
-  }, { once:true });
-
-  video.addEventListener('error', function onErr(){
     video.removeEventListener('error', onErr);
-    console.error('خطای ویدیو:', video.error);
-    // پیام خطا رو تو overlay نشون بده
+
+    // 🔑 بازیابی محل توقف قبلی — از هرکجا که بودی ادامه بده
+    const s = loadState(l.id);
+    if(s.time && s.time > 0 && s.time < video.duration - 2){
+      try {
+        video.currentTime = s.time;
+      } catch(e){}
+    }
+
+    if(s.rate) setSpeed(s.rate);
+    if(s.volume !== undefined){ video.volume = s.volume; $('volume').value = s.volume*100; }
+    if(s.muted !== undefined){
+      video.muted = s.muted;
+      $('iVol').style.display  = video.muted ? 'none' : '';
+      $('iMute').style.display = video.muted ? '' : 'none';
+    }
+    updateVolIcon();
+    update();
     overlay.classList.add('show');
-    overlay.innerHTML = `<div style="text-align:center;padding:20px;color:#ff9b9b">
-      ❌ ویدیو لود نشد<br><small style="color:#9aa0b4;font-size:.7rem">${l.url}</small><br>
-      <small style="color:#9aa0b4;font-size:.7rem">کد خطا: ${video.error?video.error.code:'?'}</small>
-    </div>`;
-  }, { once:true });
+    iPlay.style.display = ''; iPause.style.display = 'none';
+    label.textContent = 'پخش';
+  };
+
+  const onErr = () => {
+    video.removeEventListener('loadedmetadata', onMeta);
+    video.removeEventListener('error', onErr);
+    const e = video.error;
+    console.error('خطای ویدیو:', e);
+    overlay.innerHTML = `
+      <div style="text-align:center;padding:20px;color:#ff9b9b;max-width:90%">
+        ❌ ویدیو لود نشد
+        <div style="margin-top:6px;font-size:.7rem;color:#9aa0b4;word-break:break-all">${l.url}</div>
+        <div style="margin-top:4px;font-size:.68rem;color:#9aa0b4">کد خطا: ${e ? e.code : '?'}</div>
+      </div>`;
+    overlay.classList.add('show');
+  };
+
+  video.addEventListener('loadedmetadata', onMeta, { once:true });
+  video.addEventListener('error', onErr, { once:true });
 
   renderLessonList();
-  $('prevLesson').disabled=currentIndex===0;
-  $('nextLesson').disabled=currentIndex===LESSONS.length-1;
+  $('prevLesson').disabled = currentIndex <= 0;
+  $('nextLesson').disabled = currentIndex >= LESSONS.length-1;
+  document.title = l.name + ' — آرشیو جلسات';
 }
 
+function resetOverlay(){
+  overlay.innerHTML = '<div class="big-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>';
+  overlay.classList.remove('show');
+}
+
+/* ============ استپ/پلی ============ */
 function setPaused(p){
-  if(p){ try{video.pause();}catch(e){} overlay.classList.add('show'); badge.classList.add('show'); iPlay.style.display=''; iPause.style.display='none'; label.textContent='ادامه'; }
-  else { const pr=video.play(); if(pr&&pr.catch)pr.catch(e=>console.warn('play:',e)); overlay.classList.remove('show'); badge.classList.remove('show'); iPlay.style.display='none'; iPause.style.display=''; label.textContent='توقف'; }
+  if(p){
+    try { video.pause(); } catch(e){}
+    overlay.classList.add('show');
+    badge.classList.add('show');
+    iPlay.style.display=''; iPause.style.display='none';
+    label.textContent='ادامه';
+  } else {
+    const pr = video.play();
+    if(pr && pr.catch) pr.catch(e=>console.warn('play:',e));
+    overlay.classList.remove('show');
+    badge.classList.remove('show');
+    iPlay.style.display='none'; iPause.style.display='';
+    label.textContent='توقف';
+  }
 }
 
-$('toggle').onclick=()=>setPaused(!video.paused);
-$('overlay').onclick=()=>setPaused(false);
-video.addEventListener('click',e=>{e.preventDefault();setPaused(!video.paused);});
-video.addEventListener('play',()=>{overlay.classList.remove('show');badge.classList.remove('show');iPlay.style.display='none';iPause.style.display='';label.textContent='توقف';});
-video.addEventListener('pause',()=>{if(!video.ended){overlay.classList.add('show');badge.classList.add('show');iPlay.style.display='';iPause.style.display='none';label.textContent='ادامه';}});
-video.addEventListener('ended',()=>{setPaused(true);saveState(LESSONS[currentIndex].id,{time:0,duration:video.duration});renderLessonList();});
+$('toggle').onclick = () => setPaused(!video.paused);
+$('overlay').onclick = () => {
+  if(!overlay.innerHTML.includes('❌') && !overlay.innerHTML.includes('⚠️')) setPaused(false);
+};
+video.addEventListener('click', e => { e.preventDefault(); setPaused(!video.paused); });
+video.addEventListener('play', () => {
+  overlay.classList.remove('show'); badge.classList.remove('show');
+  iPlay.style.display='none'; iPause.style.display='';
+  label.textContent='توقف';
+});
+video.addEventListener('pause', () => {
+  if(!video.ended && currentIndex>=0 && LESSONS[currentIndex].url){
+    overlay.classList.add('show'); badge.classList.add('show');
+    iPlay.style.display=''; iPause.style.display='none';
+    label.textContent='ادامه';
+  }
+});
+video.addEventListener('ended', () => {
+  setPaused(true);
+  if(currentIndex>=0){
+    // ذخیره ۱۰۰٪ — ولی پخش رو قفل نمی‌کنه
+    saveState(LESSONS[currentIndex].id,{time:video.duration,duration:video.duration});
+  }
+  renderLessonList();
+});
 
-const fmt=s=>{if(!isFinite(s))return'00:00';const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),c=Math.floor(s%60);return h>0?`${h}:${String(m).padStart(2,'0')}:${String(c).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(c).padStart(2,'0')}`;};
-function update(){if(video.duration){$('fill').style.width=(video.currentTime/video.duration*100)+'%';$('time').textContent=`${fmt(video.currentTime)} / ${fmt(video.duration)}`;}if(video.buffered.length){const e=video.buffered.end(video.buffered.length-1);if(video.duration)$('buffer').style.width=(e/video.duration*100)+'%';}}
-video.addEventListener('timeupdate',update);video.addEventListener('loadedmetadata',update);video.addEventListener('progress',update);
+/* ============ زمان ============ */
+const fmt = s => {
+  if(!isFinite(s)) return '00:00';
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), c = Math.floor(s%60);
+  return h>0 ? `${h}:${String(m).padStart(2,'0')}:${String(c).padStart(2,'0')}`
+             : `${String(m).padStart(2,'0')}:${String(c).padStart(2,'0')}`;
+};
+function update(){
+  if(video.duration){
+    $('fill').style.width = (video.currentTime/video.duration*100)+'%';
+    $('time').textContent = `${fmt(video.currentTime)} / ${fmt(video.duration)}`;
+  }
+  if(video.buffered.length){
+    const e = video.buffered.end(video.buffered.length-1);
+    if(video.duration) $('buffer').style.width = (e/video.duration*100)+'%';
+  }
+}
+video.addEventListener('timeupdate', update);
+video.addEventListener('loadedmetadata', update);
+video.addEventListener('progress', update);
 
-let drag=false;
-function seekP(x){const r=$('progress').getBoundingClientRect();const ratio=Math.max(0,Math.min(1,(x-r.left)/r.width));if(video.duration)video.currentTime=ratio*video.duration;}
-$('progress').addEventListener('mousedown',e=>{drag=true;seekP(e.clientX);});
-document.addEventListener('mousemove',e=>{if(drag)seekP(e.clientX);});
-document.addEventListener('mouseup',()=>{if(drag){drag=false;saveCurrent();}});
-$('progress').addEventListener('touchstart',e=>{e.preventDefault();seekP(e.touches[0].clientX);},{passive:false});
-$('progress').addEventListener('touchmove',e=>{e.preventDefault();seekP(e.touches[0].clientX);},{passive:false});
-$('progress').addEventListener('touchend',()=>saveCurrent());
-$('progress').addEventListener('click',e=>{if(!('ontouchstart'in window))seekP(e.clientX);});
+/* ============ پروگرس ============ */
+let drag = false;
+function seekP(x){
+  const r = $('progress').getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (x-r.left)/r.width));
+  if(video.duration) video.currentTime = ratio * video.duration;
+}
+$('progress').addEventListener('mousedown', e => { drag=true; seekP(e.clientX); });
+document.addEventListener('mousemove', e => { if(drag) seekP(e.clientX); });
+document.addEventListener('mouseup', () => { if(drag){ drag=false; saveCurrent(); } });
+$('progress').addEventListener('touchstart', e => { e.preventDefault(); seekP(e.touches[0].clientX); }, { passive:false });
+$('progress').addEventListener('touchmove', e => { e.preventDefault(); seekP(e.touches[0].clientX); }, { passive:false });
+$('progress').addEventListener('touchend', () => saveCurrent());
+$('progress').addEventListener('click', e => { if(!('ontouchstart' in window)) seekP(e.clientX); });
 
-function seekBy(d){const st=parseInt($('seekStep').value)||10;video.currentTime=Math.max(0,Math.min(video.duration||0,video.currentTime+d*st));saveCurrent();}
-$('rw').onclick=()=>seekBy(-1); $('fw').onclick=()=>seekBy(1);
+/* ============ جلو/عقب ============ */
+function seekBy(d){
+  const st = parseInt($('seekStep').value) || 10;
+  video.currentTime = Math.max(0, Math.min(video.duration||0, video.currentTime + d*st));
+  saveCurrent();
+}
+$('rw').onclick = () => seekBy(-1);
+$('fw').onclick = () => seekBy(1);
 
-$('volume').addEventListener('input',()=>{video.volume=$('volume').value/100;video.muted=video.volume===0;updateVolIcon();saveCurrent();});
-function updateVolIcon(){$('volIcon').textContent=(video.muted||video.volume===0)?'🔇':video.volume<0.5?'🔉':'🔊';}
-$('mute').onclick=()=>{video.muted=!video.muted;$('iVol').style.display=video.muted?'none':'';$('iMute').style.display=video.muted?'':'none';updateVolIcon();saveCurrent();};
+/* ============ صدا ============ */
+$('volume').addEventListener('input', () => {
+  video.volume = $('volume').value/100;
+  video.muted = video.volume === 0;
+  updateVolIcon(); saveCurrent();
+});
+function updateVolIcon(){
+  $('volIcon').textContent = (video.muted||video.volume===0) ? '🔇' : video.volume<0.5 ? '🔉' : '🔊';
+}
+$('mute').onclick = () => {
+  video.muted = !video.muted;
+  $('iVol').style.display = video.muted?'none':'';
+  $('iMute').style.display = video.muted?'':'none';
+  updateVolIcon(); saveCurrent();
+};
 
-function setSpeed(r){try{video.playbackRate=r;}catch(e){}[...$('speedBtns').children].forEach(b=>b.classList.toggle('active',parseFloat(b.dataset.speed)===r));$('speedIndicator').textContent=r+'x';$('speedIndicator').classList.add('show');clearTimeout(setSpeed._t);setSpeed._t=setTimeout(()=>$('speedIndicator').classList.remove('show'),1200);saveCurrent();}
-$('speedBtns').addEventListener('click',e=>{const b=e.target.closest('button[data-speed]');if(b)setSpeed(parseFloat(b.dataset.speed));});
+/* ============ سرعت ============ */
+function setSpeed(r){
+  try { video.playbackRate = r; } catch(e){}
+  [...$('speedBtns').children].forEach(b => b.classList.toggle('active', parseFloat(b.dataset.speed)===r));
+  $('speedIndicator').textContent = r+'x';
+  $('speedIndicator').classList.add('show');
+  clearTimeout(setSpeed._t);
+  setSpeed._t = setTimeout(() => $('speedIndicator').classList.remove('show'), 1200);
+  saveCurrent();
+}
+$('speedBtns').addEventListener('click', e => {
+  const b = e.target.closest('button[data-speed]');
+  if(b) setSpeed(parseFloat(b.dataset.speed));
+});
 
-$('fs').onclick=()=>{const c=document.querySelector('.player-card');if(!document.fullscreenElement&&!document.webkitFullscreenElement){if(c.requestFullscreen)c.requestFullscreen().catch(()=>{});else if(c.webkitRequestFullscreen)c.webkitRequestFullscreen();else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();}else{if(document.exitFullscreen)document.exitFullscreen();else if(document.webkitExitFullscreen)document.webkitExitFullscreen();}};
+/* ============ تمام‌صفحه ============ */
+$('fs').onclick = () => {
+  const c = document.querySelector('.player-card');
+  if(!document.fullscreenElement && !document.webkitFullscreenElement){
+    if(c.requestFullscreen) c.requestFullscreen().catch(()=>{});
+    else if(c.webkitRequestFullscreen) c.webkitRequestFullscreen();
+    else if(video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+  } else {
+    if(document.exitFullscreen) document.exitFullscreen();
+    else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+};
 
+/* ============ ذخیره دوره‌ای ============ */
 let saveT;
-function saveCurrent(){clearTimeout(saveT);saveT=setTimeout(()=>{if(!video.duration)return;saveState(LESSONS[currentIndex].id,{time:video.currentTime,duration:video.duration,rate:video.playbackRate,volume:video.volume,muted:video.muted});$('saveStatus').classList.add('show');setTimeout(()=>$('saveStatus').classList.remove('show'),1200);updateBadge();},800);}
-video.addEventListener('timeupdate',saveCurrent);
-window.addEventListener('beforeunload',saveCurrent);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)saveCurrent();});
-function updateBadge(){const el=$('lessonList').querySelector(`.lesson-item[data-index="${currentIndex}"]`);if(!el||!video.duration)return;const pct=Math.min(100,(video.currentTime/video.duration)*100);const st=el.querySelector('.status');if(st)st.textContent=pct>1?Math.floor(pct)+'٪ دیده شده':'دیده نشده';let m=el.querySelector('.progress-mini');if(pct>1){if(!m){m=document.createElement('div');m.className='progress-mini';m.innerHTML='<div class="pfill"></div>';el.appendChild(m);}m.querySelector('.pfill').style.width=pct+'%';}if(pct>=95)el.classList.add('watched');}
+function saveCurrent(){
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    if(!video.duration || currentIndex < 0 || !LESSONS[currentIndex].url) return;
 
-document.addEventListener('keydown',e=>{
-  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
-  if(matchMedia('(hover:none) and (pointer:coarse)').matches)return;
-  const sp=[0.5,0.75,1,1.25,1.5,2];
+    // ⚠️ اگه ویدیو تا آخر رفته، time رو ۰ کن که دفعه بعد از اول شروع بشه (اختیاری)
+    // اینجا نگه می‌داریم که از هرکجا بودی ادامه بدی
+    saveState(LESSONS[currentIndex].id, {
+      time: video.currentTime,
+      duration: video.duration,
+      rate: video.playbackRate,
+      volume: video.volume,
+      muted: video.muted
+    });
+    $('saveStatus').classList.add('show');
+    setTimeout(() => $('saveStatus').classList.remove('show'), 1200);
+    updateBadge();
+  }, 800);
+}
+video.addEventListener('timeupdate', saveCurrent);
+window.addEventListener('beforeunload', saveCurrent);
+document.addEventListener('visibilitychange', () => { if(document.hidden) saveCurrent(); });
+
+function updateBadge(){
+  if(currentIndex < 0) return;
+  const el = $('lessonList').querySelector(`.lesson-item[data-index="${currentIndex}"]`);
+  if(!el || !video.duration) return;
+  const pct = Math.min(100,(video.currentTime/video.duration)*100);
+  const st = el.querySelector('.status');
+  if(st) st.textContent = pct>1 ? Math.floor(pct)+'٪ دیده شده' : 'دیده نشده';
+  let m = el.querySelector('.progress-mini');
+  if(pct>1){
+    if(!m){
+      m = document.createElement('div');
+      m.className='progress-mini';
+      m.innerHTML='<div class="pfill"></div>';
+      el.appendChild(m);
+    }
+    m.querySelector('.pfill').style.width = pct+'%';
+  }
+  if(pct>=95) el.classList.add('watched');
+}
+
+/* ============ میان‌برها ============ */
+document.addEventListener('keydown', e => {
+  if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)) return;
+  if(matchMedia('(hover:none) and (pointer:coarse)').matches) return;
+  const sp = [0.5,0.75,1,1.25,1.5,2];
   switch(e.code){
-    case'Space':e.preventDefault();setPaused(!video.paused);break;
-    case'ArrowLeft':e.preventDefault();seekBy(-1);break;
-    case'ArrowRight':e.preventDefault();seekBy(1);break;
-    case'ArrowUp':e.preventDefault();video.volume=Math.min(1,video.volume+0.1);$('volume').value=video.volume*100;updateVolIcon();saveCurrent();break;
-    case'ArrowDown':e.preventDefault();video.volume=Math.max(0,video.volume-0.1);$('volume').value=video.volume*100;updateVolIcon();saveCurrent();break;
-    case'KeyM':e.preventDefault();$('mute').click();break;
-    case'KeyF':e.preventDefault();$('fs').click();break;
-    case'BracketLeft':{e.preventDefault();const i=sp.indexOf(video.playbackRate);setSpeed(sp[Math.max(0,i-1)]);break;}
-    case'BracketRight':{e.preventDefault();const i=sp.indexOf(video.playbackRate);setSpeed(sp[Math.min(sp.length-1,i+1)]);break;}
-    case'KeyN':e.preventDefault();loadLesson(currentIndex+1);break;
-    case'KeyP':e.preventDefault();loadLesson(currentIndex-1);break;
+    case 'Space': e.preventDefault(); setPaused(!video.paused); break;
+    case 'ArrowLeft': e.preventDefault(); seekBy(-1); break;
+    case 'ArrowRight': e.preventDefault(); seekBy(1); break;
+    case 'ArrowUp': e.preventDefault();
+      video.volume=Math.min(1,video.volume+0.1); $('volume').value=video.volume*100;
+      updateVolIcon(); saveCurrent(); break;
+    case 'ArrowDown': e.preventDefault();
+      video.volume=Math.max(0,video.volume-0.1); $('volume').value=video.volume*100;
+      updateVolIcon(); saveCurrent(); break;
+    case 'KeyM': e.preventDefault(); $('mute').click(); break;
+    case 'KeyF': e.preventDefault(); $('fs').click(); break;
+    case 'BracketLeft': { e.preventDefault(); const i=sp.indexOf(video.playbackRate); setSpeed(sp[Math.max(0,i-1)]); break; }
+    case 'BracketRight': { e.preventDefault(); const i=sp.indexOf(video.playbackRate); setSpeed(sp[Math.min(sp.length-1,i+1)]); break; }
+    case 'KeyN': e.preventDefault(); loadLesson(currentIndex+1); break;
+    case 'KeyP': e.preventDefault(); loadLesson(currentIndex-1); break;
   }
 });
 
-$('prevLesson').onclick=()=>loadLesson(currentIndex-1);
-$('nextLesson').onclick=()=>loadLesson(currentIndex+1);
+$('prevLesson').onclick = () => loadLesson(currentIndex-1);
+$('nextLesson').onclick = () => loadLesson(currentIndex+1);
 
+/* ============ شروع ============ */
 renderLessonList();
-loadLesson(0);
+const firstWithUrl = LESSONS.findIndex(l => l.url);
+if(firstWithUrl !== -1) loadLesson(firstWithUrl);
+else {
+  $('currentLessonNum').textContent = '—';
+  $('currentLessonName').textContent = '—';
+  overlay.classList.add('show');
+}
 </script>
 </body>
 </html>
