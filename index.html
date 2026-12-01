@@ -197,21 +197,21 @@
 
 <script>
 /* 📌 لیست جلسات — لینک‌های واقعی رو اینجا بذار */
+/* 📌 لیست کامل ۱۲ جلسه — لینک‌های واقعی */
 const LESSONS = [
-  { id: 1,  name: 'جلسه اول',     url: '' },
-  { id: 2,  name: 'جلسه دوم',     url: '' },
-  { id: 3,  name: 'جلسه سوم',     url: '' },
-  { id: 4,  name: 'جلسه چهارم',   url: '' },
-  { id: 5,  name: 'جلسه پنجم',    url: '' },
-  { id: 6,  name: 'جلسه ششم',     url: 'https://www.picofile.com/f/1juZjQVcqk/pish2d.mp4' },
-  { id: 7,  name: 'جلسه هفتم',    url: '' },
-  { id: 8,  name: 'جلسه هشتم',    url: '' },
-  { id: 9,  name: 'جلسه نهم',     url: '' },
-  { id: 10, name: 'جلسه دهم',     url: '' },
-  { id: 11, name: 'جلسه یازدهم',  url: '' },
-  { id: 12, name: 'جلسه دوازدهم', url: '' },
+  { id: 1,  name: 'جلسه اول',     url: 'https://dl.iauec.ac.ir/l_english/pre-Req%201.mp4' },
+  { id: 2,  name: 'جلسه دوم',     url: 'https://dl.iauec.ac.ir/l_english/pish2d.mp4' },
+  { id: 3,  name: 'جلسه سوم',     url: 'https://dl.iauec.ac.ir/l_english/pish3d.mp4' },
+  { id: 4,  name: 'جلسه چهارم',   url: 'https://dl.iauec.ac.ir/l_english/Pish4A.mp4' },
+  { id: 5,  name: 'جلسه پنجم',    url: 'https://dl.iauec.ac.ir/l_english/Pish5nn.mp4' },
+  { id: 6,  name: 'جلسه ششم',     url: 'https://dl.iauec.ac.ir/l_english/Pish6A.mp4' },
+  { id: 7,  name: 'جلسه هفتم',    url: 'https://dl.iauec.ac.ir/l_english/Pish7A.mp4' },
+  { id: 8,  name: 'جلسه هشتم',    url: 'https://dl.iauec.ac.ir/l_english/Pish8A.mp4' },
+  { id: 9,  name: 'جلسه نهم',     url: 'https://dl.iauec.ac.ir/l_english/Pish9A.mp4' },
+  { id: 10, name: 'جلسه دهم',     url: 'https://dl.iauec.ac.ir/l_english/Pish10A.mp4' },
+  { id: 11, name: 'جلسه یازدهم',  url: 'https://dl.iauec.ac.ir/l_english/Pish11A.mp4' },
+  { id: 12, name: 'جلسه دوازدهم', url: 'https://dl.iauec.ac.ir/l_english/Pish12A.mp4' },
 ];
-
 const $ = id => document.getElementById(id);
 const video = $('video');
 let currentIndex = -1;
@@ -257,7 +257,6 @@ function loadLesson(i){
   $('currentLessonNum').textContent = l.id;
   $('currentLessonName').textContent = l.name;
 
-  // اگه لینک نداره، پیام بده
   if(!l.url){
     resetOverlay();
     overlay.innerHTML = `
@@ -286,12 +285,10 @@ function loadLesson(i){
     video.removeEventListener('loadedmetadata', onMeta);
     video.removeEventListener('error', onErr);
 
-    // 🔑 بازیابی محل توقف قبلی — از هرکجا که بودی ادامه بده
+    // 🔑 بازیابی محل توقف قبلی
     const s = loadState(l.id);
     if(s.time && s.time > 0 && s.time < video.duration - 2){
-      try {
-        video.currentTime = s.time;
-      } catch(e){}
+      try { video.currentTime = s.time; } catch(e){}
     }
 
     if(s.rate) setSpeed(s.rate);
@@ -374,7 +371,6 @@ video.addEventListener('pause', () => {
 video.addEventListener('ended', () => {
   setPaused(true);
   if(currentIndex>=0){
-    // ذخیره ۱۰۰٪ — ولی پخش رو قفل نمی‌کنه
     saveState(LESSONS[currentIndex].id,{time:video.duration,duration:video.duration});
   }
   renderLessonList();
@@ -475,9 +471,6 @@ function saveCurrent(){
   clearTimeout(saveT);
   saveT = setTimeout(() => {
     if(!video.duration || currentIndex < 0 || !LESSONS[currentIndex].url) return;
-
-    // ⚠️ اگه ویدیو تا آخر رفته، time رو ۰ کن که دفعه بعد از اول شروع بشه (اختیاری)
-    // اینجا نگه می‌داریم که از هرکجا بودی ادامه بدی
     saveState(LESSONS[currentIndex].id, {
       time: video.currentTime,
       duration: video.duration,
